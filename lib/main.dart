@@ -317,7 +317,8 @@ class LinksShell extends StatefulWidget {
   State<LinksShell> createState() => _LinksShellState();
 }
 
-class _LinksShellState extends State<LinksShell> {
+class _LinksShellState extends State<LinksShell> with SingleTickerProviderStateMixin {
+  late final AnimationController _toolbarGlow = AnimationController(vsync: this, duration: const Duration(seconds: 7))..repeat();
   String get language => widget.language;
   Color get seedColor => widget.seedColor;
   int page = 0;
@@ -370,7 +371,7 @@ class _LinksShellState extends State<LinksShell> {
   }
 
   @override
-  void dispose() { search.dispose(); super.dispose(); }
+  void dispose() { _toolbarGlow.dispose(); search.dispose(); super.dispose(); }
 
   @override
   Widget build(BuildContext context) {
@@ -564,17 +565,61 @@ class _LinksShellState extends State<LinksShell> {
       ],
       flexibleSpace: FlexibleSpaceBar(
         collapseMode: CollapseMode.parallax,
-        background: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                seedColor.withOpacity(widget.dark ? .16 : .09),
-                Theme.of(context).scaffoldBackgroundColor,
+        background: AnimatedBuilder(
+          animation: _toolbarGlow,
+          builder: (context, child) {
+            final t = _toolbarGlow.value * math.pi * 2;
+            final glow = Color.lerp(seedColor, Colors.white, (math.sin(t) + 1) * .16)!;
+            return Stack(
+              fit: StackFit.expand,
+              clipBehavior: Clip.hardEdge,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [seedColor.withOpacity(widget.dark ? .17 : .10), Theme.of(context).scaffoldBackgroundColor],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: -72 + math.sin(t) * 36,
+                  bottom: -48 + math.cos(t * .8) * 8,
+                  child: Container(
+                    width: 230, height: 92,
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(colors: [glow.withOpacity(widget.dark ? .43 : .30), glow.withOpacity(.02), Colors.transparent], stops: const [0, .62, 1]),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: -70 + math.cos(t) * 34,
+                  bottom: -52 + math.sin(t * .75) * 9,
+                  child: Container(
+                    width: 240, height: 100,
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(colors: [seedColor.withOpacity(widget.dark ? .38 : .25), seedColor.withOpacity(.02), Colors.transparent], stops: const [0, .62, 1]),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 0, right: 0, bottom: 0,
+                  child: Container(
+                    height: 3,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft, end: Alignment.centerRight,
+                        stops: [0, (.25 + (_toolbarGlow.value * .5)).clamp(.0, 1.0), 1],
+                        colors: [Colors.transparent, glow.withOpacity(.78), Colors.transparent],
+                      ),
+                      boxShadow: [BoxShadow(color: glow.withOpacity(.36), blurRadius: 13, spreadRadius: 2)],
+                    ),
+                  ),
+                ),
               ],
-            ),
-          ),
+            );
+          },
         ),
       ),
     ),
