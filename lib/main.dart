@@ -26,8 +26,8 @@ TextTheme _vazirmatnTextTheme(TextTheme t) => t.copyWith(
 );
 
 class AppLink {
-  AppLink(this.name, this.desc, this.url, this.category, this.icon, this.color, {this.favorite = false});
-  final String name, desc, url, category;
+  AppLink(this.name, this.desc, this.url, this.category, this.icon, this.color, {this.favorite = false, this.topic = 'نور'});
+  final String name, desc, url, category, topic;
   final IconData icon;
   final Color color;
   bool favorite;
@@ -97,27 +97,28 @@ class _LinksShellState extends State<LinksShell> {
     ('ټیک ټاک', Icons.music_note_rounded, Color(0xFF252525)),
     ('نور', Icons.apps_rounded, Color(0xFF8B70E8)),
   ];
+  final topics = const ['تعليمي', 'ورزشي', 'تفريحي', 'ټکنالوژي', 'خبرونه', 'روغتيا', 'کاروبار', 'ديني', 'هنر او کلتور', 'سفر او ګرځندوی', 'ټولنيزې اړيکې', 'موسيقي', 'لوبې', 'نور'];
   late final items = <AppLink>[
-    AppLink('Telegram', 'د پیغامونو، چینلونو او ګروپونو لپاره.', 'https://telegram.org', 'ټیلیګرام', Icons.send_rounded, const Color(0xFF229ED9), favorite: true),
-    AppLink('WhatsApp', 'د پیغامونو، غږیزو او ویډیويي اړیکو لپاره.', 'https://www.whatsapp.com', 'واټساپ', Icons.chat_rounded, const Color(0xFF25D366), favorite: true),
-    AppLink('Facebook', 'له ملګرو سره اړیکې، پاڼې او ډلې.', 'https://www.facebook.com', 'فېسبوک', Icons.facebook_rounded, const Color(0xFF1877F2)),
-    AppLink('Instagram', 'انځورونه، کیسې او لنډې ویډیوګانې شریکې کړئ.', 'https://www.instagram.com', 'انسټاګرام', Icons.camera_alt_rounded, const Color(0xFFE4405F)),
-    AppLink('YouTube', 'ویډیوګانې وګورئ او خپل چینل جوړ کړئ.', 'https://www.youtube.com', 'یوټیوب', Icons.play_circle_fill_rounded, const Color(0xFFFF0033)),
-    AppLink('TikTok', 'لنډې ویډیوګانې وګورئ او شریکې یې کړئ.', 'https://www.tiktok.com', 'ټیک ټاک', Icons.music_note_rounded, const Color(0xFF252525)),
-    AppLink('Canva', 'د پوسټر، لوګو او ښکلو ډیزاینونو جوړولو وسیله.', 'https://www.canva.com', 'نور', Icons.brush_rounded, const Color(0xFF826DE0), favorite: true),
-    AppLink('Pexels', 'وړیا عکسونه او ویډیوګانې په لوړ کیفیت.', 'https://www.pexels.com', 'نور', Icons.photo_library_rounded, const Color(0xFF20B99D)),
-    AppLink('Google Fonts', 'د پروژو لپاره ښکلي او وړیا فونټونه.', 'https://fonts.google.com', 'نور', Icons.font_download_rounded, const Color(0xFF4E9CEB), favorite: true),
-    AppLink('ChatGPT', 'د لیکلو، زده کړې او نظریاتو لپاره هوښیار مرستیال.', 'https://chatgpt.com', 'نور', Icons.auto_awesome_rounded, const Color(0xFF21A88F)),
-    AppLink('CapCut', 'د ویډیو ایډیټ او ښکلو اغېزو وسیله.', 'https://www.capcut.com', 'نور', Icons.movie_creation_rounded, const Color(0xFFFF6B72)),
-    AppLink('Fiverr', 'د ډیجیټلي خدمتونو او فریلانس کارونو بازار.', 'https://www.fiverr.com', 'نور', Icons.work_outline_rounded, const Color(0xFFDB6FB1)),
+    AppLink('Telegram', 'د پیغامونو، چینلونو او ګروپونو لپاره.', 'https://telegram.org', 'ټیلیګرام', Icons.send_rounded, const Color(0xFF229ED9), favorite: true, topic: 'تعليمي'),
+    AppLink('WhatsApp', 'د پیغامونو، غږیزو او ویډیويي اړیکو لپاره.', 'https://www.whatsapp.com', 'واټساپ', Icons.chat_rounded, const Color(0xFF25D366), favorite: true, topic: 'ټولنيزې اړيکې'),
+    AppLink('Facebook', 'له ملګرو سره اړیکې، پاڼې او ډلې.', 'https://www.facebook.com', 'فېسبوک', Icons.facebook_rounded, const Color(0xFF1877F2), topic: 'ټولنيزې اړيکې'),
+    AppLink('Instagram', 'انځورونه، کیسې او لنډې ویډیوګانې شریکې کړئ.', 'https://www.instagram.com', 'انسټاګرام', Icons.camera_alt_rounded, const Color(0xFFE4405F), topic: 'هنر او کلتور'),
+    AppLink('YouTube', 'ویډیوګانې وګورئ او خپل چینل جوړ کړئ.', 'https://www.youtube.com', 'یوټیوب', Icons.play_circle_fill_rounded, const Color(0xFFFF0033), topic: 'تفريحي'),
+    AppLink('TikTok', 'لنډې ویډیوګانې وګورئ او شریکې یې کړئ.', 'https://www.tiktok.com', 'ټیک ټاک', Icons.music_note_rounded, const Color(0xFF252525), topic: 'تفريحي'),
+    AppLink('Canva', 'د پوسټر، لوګو او ښکلو ډیزاینونو جوړولو وسیله.', 'https://www.canva.com', 'نور', Icons.brush_rounded, const Color(0xFF826DE0), favorite: true, topic: 'هنر او کلتور'),
+    AppLink('Pexels', 'وړیا عکسونه او ویډیوګانې په لوړ کیفیت.', 'https://www.pexels.com', 'نور', Icons.photo_library_rounded, const Color(0xFF20B99D), topic: 'هنر او کلتور'),
+    AppLink('Google Fonts', 'د پروژو لپاره ښکلي او وړیا فونټونه.', 'https://fonts.google.com', 'نور', Icons.font_download_rounded, const Color(0xFF4E9CEB), favorite: true, topic: 'ټکنالوژي'),
+    AppLink('ChatGPT', 'د لیکلو، زده کړې او نظریاتو لپاره هوښیار مرستیال.', 'https://chatgpt.com', 'نور', Icons.auto_awesome_rounded, const Color(0xFF21A88F), topic: 'تعليمي'),
+    AppLink('CapCut', 'د ویډیو ایډیټ او ښکلو اغېزو وسیله.', 'https://www.capcut.com', 'نور', Icons.movie_creation_rounded, const Color(0xFFFF6B72), topic: 'هنر او کلتور'),
+    AppLink('Fiverr', 'د ډیجیټلي خدمتونو او فریلانس کارونو بازار.', 'https://www.fiverr.com', 'نور', Icons.work_outline_rounded, const Color(0xFFDB6FB1), topic: 'کاروبار'),
   ];
 
   String _tx(String value) {
     const en = <String, String>{
-      'سلامونه! 👋':'Hello! 👋','Afghan Links':'Afghan Links','ستاسو ډیجیټلي نړۍ':'Your digital world','ټول ګټور لینکونه،\\nپه یوه ځای کې!':'Useful links,\\nall in one place!','د زده کړې، ډیزاین او کار لپاره غوره ویب‌پاڼې ومومئ.':'Discover useful websites for learning, design and work.','لینکونه وپلټئ':'Explore links','کټګورۍ':'Categories','ټولې وګوره':'View all','مشهور لینکونه':'Popular links','ټول لینکونه':'All links','د خپلې خوښې لینک ولټوه...':'Search links...','ټیلیګرام':'Telegram','واټساپ':'WhatsApp','فېسبوک':'Facebook','انسټاګرام':'Instagram','یوټیوب':'YouTube','ټیک ټاک':'TikTok','نور':'Other','ټول':'All','کور':'Home','خوښ شوي':'Favorites','تنظیمات':'Settings','زما خوښې':'My favorites','خپل ساتل شوي لینکونه دلته ومومئ':'Find your saved links here','د خپلې خوښې موضوع وټاکئ':'Choose a category','تر اوسه لینک نشته':'No links yet','لینک زیات کړه':'Add link','نوی لینک زیاتول':'Add a new link','د لینک نوم':'Link title','URL یا ویب‌پته':'URL or website address','لنډه پېژندنه':'Short description','کټګوري':'Category','لینک ثبت کړه':'Save link','مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.':'Please enter a title and a valid web address.','لینک خلاص کړه':'Open link','د اپ بڼه او نور انتخابونه تنظیم کړئ':'Customize the app appearance and options','ستاسو اپ، ستاسو خوښه':'Your app, your choice','تنظیمات په خپله خوښه بدل کړئ':'Customize your preferences','بڼه او نمایش':'Appearance','تیاره بڼه':'Dark mode','تیاره بڼه فعاله ده':'Dark mode is on','روښانه بڼه فعاله ده':'Light mode is on','د اپ رنګ':'App color','ارغواني اصلي رنګ':'Purple theme color','عمومي':'General','ژبه':'Language','پښتو':'Pashto','دري':'Dari','انګلیسي':'English','خبرتیاوې':'Notifications','د خبرتیاوو تنظیمات':'Notification settings','د اپ په اړه':'About app','نسخه':'Version','رنګونه وټاکئ':'Choose a color','ژبه وټاکئ':'Choose language','بدلون':'Change','ستاسو د خوښې رنګ':'Your selected color','لینکونه':'Links','ستاسو ګټور لینکونه په یوه ځای کې.':'Your useful links in one place.','اوس مهال د اپ ژبه پښتو ده.':'The app language is currently Pashto.','خبرتیاوې به د خدمت له نښلولو وروسته فعالې شي.':'Notifications will be enabled after connecting a notification service.',
+      'سلامونه! 👋':'Hello! 👋','Afghan Links':'Afghan Links','ستاسو ډیجیټلي نړۍ':'Your digital world','ټول ګټور لینکونه،\\nپه یوه ځای کې!':'Useful links,\\nall in one place!','د زده کړې، ډیزاین او کار لپاره غوره ویب‌پاڼې ومومئ.':'Discover useful websites for learning, design and work.','لینکونه وپلټئ':'Explore links','کټګورۍ':'Categories','ټولې وګوره':'View all','مشهور لینکونه':'Popular links','ټول لینکونه':'All links','د خپلې خوښې لینک ولټوه...':'Search links...','ټیلیګرام':'Telegram','واټساپ':'WhatsApp','فېسبوک':'Facebook','انسټاګرام':'Instagram','یوټیوب':'YouTube','ټیک ټاک':'TikTok','نور':'Other','ټول':'All','کور':'Home','خوښ شوي':'Favorites','تنظیمات':'Settings','زما خوښې':'My favorites','خپل ساتل شوي لینکونه دلته ومومئ':'Find your saved links here','د خپلې خوښې موضوع وټاکئ':'Choose a category','تر اوسه لینک نشته':'No links yet','لینک زیات کړه':'Add link','نوی لینک زیاتول':'Add a new link','د لینک نوم':'Link title','URL یا ویب‌پته':'URL or website address','لنډه پېژندنه':'Short description','کټګوري':'Category','د پلېټفارم کټګوري':'Platform category','د لینک موضوع':'Link topic','تعليمي':'Educational','ورزشي':'Sports','تفريحي':'Entertainment','ټکنالوژي':'Technology','خبرونه':'News','روغتيا':'Health','کاروبار':'Business','ديني':'Religious','هنر او کلتور':'Arts & culture','سفر او ګرځندوی':'Travel & tourism','ټولنيزې اړيکې':'Social','موسيقي':'Music','لوبې':'Gaming','لینک ثبت کړه':'Save link','مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.':'Please enter a title and a valid web address.','لینک خلاص کړه':'Open link','د اپ بڼه او نور انتخابونه تنظیم کړئ':'Customize the app appearance and options','ستاسو اپ، ستاسو خوښه':'Your app, your choice','تنظیمات په خپله خوښه بدل کړئ':'Customize your preferences','بڼه او نمایش':'Appearance','تیاره بڼه':'Dark mode','تیاره بڼه فعاله ده':'Dark mode is on','روښانه بڼه فعاله ده':'Light mode is on','د اپ رنګ':'App color','ارغواني اصلي رنګ':'Purple theme color','عمومي':'General','ژبه':'Language','پښتو':'Pashto','دري':'Dari','انګلیسي':'English','خبرتیاوې':'Notifications','د خبرتیاوو تنظیمات':'Notification settings','د اپ په اړه':'About app','نسخه':'Version','رنګونه وټاکئ':'Choose a color','ژبه وټاکئ':'Choose language','بدلون':'Change','ستاسو د خوښې رنګ':'Your selected color','لینکونه':'Links','ستاسو ګټور لینکونه په یوه ځای کې.':'Your useful links in one place.','اوس مهال د اپ ژبه پښتو ده.':'The app language is currently Pashto.','خبرتیاوې به د خدمت له نښلولو وروسته فعالې شي.':'Notifications will be enabled after connecting a notification service.',
     };
     const fa = <String, String>{
-      'سلامونه! 👋':'سلام! 👋','Afghan Links':'اپلیکیشن لینک‌ها','ستاسو ډیجیټلي نړۍ':'دنیای دیجیتال شما','ټول ګټور لینکونه،\\nپه یوه ځای کې!':'تمام لینک‌های مفید،\\nدر یک‌جا!','د زده کړې، ډیزاین او کار لپاره غوره ویب‌پاڼې ومومئ.':'بهترین وب‌سایت‌ها برای آموزش، طراحی و کار را بیابید.','لینکونه وپلټئ':'جستجوی لینک‌ها','کټګورۍ':'دسته‌بندی‌ها','ټولې وګوره':'مشاهده همه','مشهور لینکونه':'لینک‌های محبوب','ټول لینکونه':'همه لینک‌ها','د خپلې خوښې لینک ولټوه...':'لینک دلخواه خود را جستجو کنید...','ټیلیګرام':'تلگرام','واټساپ':'واتساپ','فېسبوک':'فیسبوک','انسټاګرام':'اینستاگرام','یوټیوب':'یوتیوب','ټیک ټاک':'تیک‌تاک','نور':'سایر','ټول':'همه','کور':'خانه','خوښ شوي':'علاقه‌مندی‌ها','تنظیمات':'تنظیمات','زما خوښې':'علاقه‌مندی‌های من','خپل ساتل شوي لینکونه دلته ومومئ':'لینک‌های ذخیره‌شده خود را اینجا ببینید','د خپلې خوښې موضوع وټاکئ':'دسته‌بندی دلخواه را انتخاب کنید','تر اوسه لینک نشته':'هنوز لینکی وجود ندارد','لینک زیات کړه':'افزودن لینک','نوی لینک زیاتول':'افزودن لینک جدید','د لینک نوم':'نام لینک','URL یا ویب‌پته':'نشانی وب','لنډه پېژندنه':'توضیح کوتاه','کټګوري':'دسته‌بندی','لینک ثبت کړه':'ثبت لینک','مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.':'لطفاً نام و نشانی معتبر وارد کنید.','لینک خلاص کړه':'بازکردن لینک','د اپ بڼه او نور انتخابونه تنظیم کړئ':'ظاهر و گزینه‌های برنامه را تنظیم کنید','ستاسو اپ، ستاسو خوښه':'برنامه مطابق سلیقه شما','تنظیمات په خپله خوښه بدل کړئ':'تنظیمات دلخواه خود را تغییر دهید','بڼه او نمایش':'ظاهر و نمایش','تیاره بڼه':'حالت تاریک','تیاره بڼه فعاله ده':'حالت تاریک فعال است','روښانه بڼه فعاله ده':'حالت روشن فعال است','د اپ رنګ':'رنگ برنامه','ارغواني اصلي رنګ':'رنگ اصلی بنفش','عمومي':'عمومی','ژبه':'زبان','پښتو':'پشتو','دري':'دری','انګلیسي':'انگلیسی','خبرتیاوې':'اعلان‌ها','د خبرتیاوو تنظیمات':'تنظیمات اعلان‌ها','د اپ په اړه':'درباره برنامه','رنګونه وټاکئ':'انتخاب رنگ','ژبه وټاکئ':'انتخاب زبان','ستاسو د خوښې رنګ':'رنگ دلخواه شما','ستاسو ګټور لینکونه په یوه ځای کې.':'لینک‌های مفید شما در یک‌جا.','اوس مهال د اپ ژبه پښتو ده.':'زبان فعلی برنامه پشتو است.','د رنګونو نور انتخابونه به په راتلونکې نسخه کې اضافه شي.':'گزینه‌های رنگی بیشتر در نسخه آینده اضافه می‌شود.','خبرتیاوې به د خدمت له نښلولو وروسته فعالې شي.':'اعلان‌ها پس از اتصال سرویس فعال می‌شوند.'
+      'سلامونه! 👋':'سلام! 👋','Afghan Links':'اپلیکیشن لینک‌ها','ستاسو ډیجیټلي نړۍ':'دنیای دیجیتال شما','ټول ګټور لینکونه،\\nپه یوه ځای کې!':'تمام لینک‌های مفید،\\nدر یک‌جا!','د زده کړې، ډیزاین او کار لپاره غوره ویب‌پاڼې ومومئ.':'بهترین وب‌سایت‌ها برای آموزش، طراحی و کار را بیابید.','لینکونه وپلټئ':'جستجوی لینک‌ها','کټګورۍ':'دسته‌بندی‌ها','ټولې وګوره':'مشاهده همه','مشهور لینکونه':'لینک‌های محبوب','ټول لینکونه':'همه لینک‌ها','د خپلې خوښې لینک ولټوه...':'لینک دلخواه خود را جستجو کنید...','ټیلیګرام':'تلگرام','واټساپ':'واتساپ','فېسبوک':'فیسبوک','انسټاګرام':'اینستاگرام','یوټیوب':'یوتیوب','ټیک ټاک':'تیک‌تاک','نور':'سایر','ټول':'همه','کور':'خانه','خوښ شوي':'علاقه‌مندی‌ها','تنظیمات':'تنظیمات','زما خوښې':'علاقه‌مندی‌های من','خپل ساتل شوي لینکونه دلته ومومئ':'لینک‌های ذخیره‌شده خود را اینجا ببینید','د خپلې خوښې موضوع وټاکئ':'دسته‌بندی دلخواه را انتخاب کنید','تر اوسه لینک نشته':'هنوز لینکی وجود ندارد','لینک زیات کړه':'افزودن لینک','نوی لینک زیاتول':'افزودن لینک جدید','د لینک نوم':'نام لینک','URL یا ویب‌پته':'نشانی وب','لنډه پېژندنه':'توضیح کوتاه','کټګوري':'دسته‌بندی','د پلېټفارم کټګوري':'دسته‌بندی پلتفرم','د لینک موضوع':'موضوع لینک','تعليمي':'آموزشی','ورزشي':'ورزشی','تفريحي':'سرگرمی','ټکنالوژي':'فناوری','خبرونه':'اخبار','روغتيا':'سلامتی','کاروبار':'کسب‌وکار','ديني':'دینی','هنر او کلتور':'هنر و فرهنگ','سفر او ګرځندوی':'سفر و گردشگری','ټولنيزې اړيکې':'ارتباطات اجتماعی','موسيقي':'موسیقی','لوبې':'بازی','لینک ثبت کړه':'ثبت لینک','مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.':'لطفاً نام و نشانی معتبر وارد کنید.','لینک خلاص کړه':'بازکردن لینک','د اپ بڼه او نور انتخابونه تنظیم کړئ':'ظاهر و گزینه‌های برنامه را تنظیم کنید','ستاسو اپ، ستاسو خوښه':'برنامه مطابق سلیقه شما','تنظیمات په خپله خوښه بدل کړئ':'تنظیمات دلخواه خود را تغییر دهید','بڼه او نمایش':'ظاهر و نمایش','تیاره بڼه':'حالت تاریک','تیاره بڼه فعاله ده':'حالت تاریک فعال است','روښانه بڼه فعاله ده':'حالت روشن فعال است','د اپ رنګ':'رنگ برنامه','ارغواني اصلي رنګ':'رنگ اصلی بنفش','عمومي':'عمومی','ژبه':'زبان','پښتو':'پشتو','دري':'دری','انګلیسي':'انگلیسی','خبرتیاوې':'اعلان‌ها','د خبرتیاوو تنظیمات':'تنظیمات اعلان‌ها','د اپ په اړه':'درباره برنامه','رنګونه وټاکئ':'انتخاب رنگ','ژبه وټاکئ':'انتخاب زبان','ستاسو د خوښې رنګ':'رنگ دلخواه شما','ستاسو ګټور لینکونه په یوه ځای کې.':'لینک‌های مفید شما در یک‌جا.','اوس مهال د اپ ژبه پښتو ده.':'زبان فعلی برنامه پشتو است.','د رنګونو نور انتخابونه به په راتلونکې نسخه کې اضافه شي.':'گزینه‌های رنگی بیشتر در نسخه آینده اضافه می‌شود.','خبرتیاوې به د خدمت له نښلولو وروسته فعالې شي.':'اعلان‌ها پس از اتصال سرویس فعال می‌شوند.'
     };
     return language == 'en' ? (en[value] ?? value) : language == 'fa' ? (fa[value] ?? value) : value;
   }
@@ -126,7 +127,7 @@ class _LinksShellState extends State<LinksShell> {
     Iterable<AppLink> list = items;
     if (page == 2) list = list.where((e) => e.favorite);
     if (category != 'ټول' && page != 2) list = list.where((e) => e.category == category);
-    if (query.isNotEmpty) list = list.where((e) => '${e.name} ${e.desc} ${e.category}'.toLowerCase().contains(query.toLowerCase()));
+    if (query.isNotEmpty) list = list.where((e) => '${e.name} ${e.desc} ${e.category} ${e.topic}'.toLowerCase().contains(query.toLowerCase()));
     return list.toList();
   }
 
@@ -243,7 +244,7 @@ class _LinksShellState extends State<LinksShell> {
         Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
         const SizedBox(height: 5),
         Expanded(child: Text(item.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 10.5, height: 1.6, color: Theme.of(context).hintColor))),
-        Row(children: [Text(_tx(item.category), style: TextStyle(fontSize: 10, color: seedColor, fontWeight: FontWeight.w800)), const Spacer(), Icon(Icons.arrow_outward_rounded, size: 16, color: seedColor)]),
+        Row(children: [Text('${_tx(item.category)} • ${_tx(item.topic)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 9, color: seedColor, fontWeight: FontWeight.w800)), const Spacer(), Icon(Icons.arrow_outward_rounded, size: 16, color: seedColor)]),
       ])));
 
   Widget _categories() => CustomScrollView(key: const ValueKey('cats'), slivers: [
@@ -419,7 +420,7 @@ class _LinksShellState extends State<LinksShell> {
           Center(child: Container(width: 42, height: 4, decoration: BoxDecoration(color: Colors.grey.withOpacity(.35), borderRadius: BorderRadius.circular(10)))),
           const SizedBox(height: 22),
           Row(children: [Container(width: 58, height: 58, decoration: BoxDecoration(color: item.color.withOpacity(.13), borderRadius: BorderRadius.circular(18)), child: Icon(item.icon, color: seedColor, size: 30)),
-            const SizedBox(width: 14), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(item.name, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900)), Text(_tx(item.category), style: TextStyle(color: seedColor, fontWeight: FontWeight.w700, fontSize: 12))]))]),
+            const SizedBox(width: 14), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(item.name, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900)), Text('${_tx(item.category)} • ${_tx(item.topic)}', style: TextStyle(color: seedColor, fontWeight: FontWeight.w700, fontSize: 12))]))]),
           const SizedBox(height: 18), Text(_tx(item.desc), style: TextStyle(height: 1.8, color: Theme.of(context).hintColor)),
           const SizedBox(height: 12), Container(width: double.infinity, padding: const EdgeInsets.all(13), decoration: BoxDecoration(color: seedColor.withOpacity(.08), borderRadius: BorderRadius.circular(14)), child: Text(item.url, textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 12))),
           const SizedBox(height: 18),
@@ -434,6 +435,7 @@ class _LinksShellState extends State<LinksShell> {
   void _add() {
     final name = TextEditingController(), url = TextEditingController(), desc = TextEditingController();
     String cat = cats.first.$1;
+    String topic = topics.first;
     showModalBottomSheet(context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
       builder: (sheet) => StatefulBuilder(builder: (ctx, update) => Directionality(textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl,
         child: Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
@@ -444,11 +446,24 @@ class _LinksShellState extends State<LinksShell> {
               TextField(controller: name, decoration: InputDecoration(labelText: _tx('د لینک نوم'))),
               const SizedBox(height: 10), TextField(controller: url, textDirection: TextDirection.ltr, decoration: InputDecoration(labelText: _tx('URL یا ویب‌پته'))),
               const SizedBox(height: 10), TextField(controller: desc, maxLines: 2, decoration: InputDecoration(labelText: _tx('لنډه پېژندنه'))),
-              const SizedBox(height: 10), DropdownButtonFormField<String>(value: cat, decoration: InputDecoration(labelText: _tx('کټګوري')), items: cats.map((c) => DropdownMenuItem(value: c.$1, child: Text(_tx(c.$1)))).toList(), onChanged: (v) { if (v != null) update(() => cat = v); }),
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String>(
+                value: cat,
+                decoration: InputDecoration(labelText: _tx('د پلېټفارم کټګوري')),
+                items: cats.map((c) => DropdownMenuItem(value: c.$1, child: Text(_tx(c.$1)))).toList(),
+                onChanged: (v) { if (v != null) update(() => cat = v); },
+              ),
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String>(
+                value: topic,
+                decoration: InputDecoration(labelText: _tx('د لینک موضوع')),
+                items: topics.map((t) => DropdownMenuItem(value: t, child: Text(_tx(t)))).toList(),
+                onChanged: (v) { if (v != null) update(() => topic = v); },
+              ),
               const SizedBox(height: 18), SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: () {
                 final parsed = Uri.tryParse(url.text.trim());
                 if (name.text.trim().isEmpty || parsed == null || !parsed.hasScheme || !['http', 'https'].contains(parsed.scheme)) { _snack(_tx('مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.')); return; }
-                setState(() => items.insert(0, AppLink(name.text.trim(), desc.text.trim(), url.text.trim(), cat, Icons.link_rounded, seedColor)));
+                setState(() => items.insert(0, AppLink(name.text.trim(), desc.text.trim(), url.text.trim(), cat, Icons.link_rounded, seedColor, topic: topic)));
                 Navigator.pop(sheet);
               }, icon: const Icon(Icons.add_link_rounded), label: Text(_tx('لینک ثبت کړه')))),
             ])))))));
