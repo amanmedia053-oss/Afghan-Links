@@ -138,7 +138,7 @@ class _LinksShellState extends State<LinksShell> {
   ]);
 
   Widget _header() => Padding(padding: const EdgeInsets.fromLTRB(20, 17, 20, 12), child: Row(children: [
-    Container(width: 49, height: 49, decoration: BoxDecoration(gradient: const LinearGradient(colors: [seedColor, Color.lerp(seedColor, Colors.white, .42)!]), borderRadius: BorderRadius.circular(17), boxShadow: [BoxShadow(color: seedColor.withOpacity(.22), blurRadius: 15, offset: const Offset(0, 7))]), child: const Icon(Icons.link_rounded, color: Colors.white, size: 28)),
+    Container(width: 49, height: 49, decoration: BoxDecoration(gradient: LinearGradient(colors: [seedColor, Color.lerp(seedColor, Colors.white, .42)!]), borderRadius: BorderRadius.circular(17), boxShadow: [BoxShadow(color: seedColor.withOpacity(.22), blurRadius: 15, offset: const Offset(0, 7))]), child: const Icon(Icons.link_rounded, color: Colors.white, size: 28)),
     const SizedBox(width: 12),
     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(_tx('سلامونه! 👋'), style: const TextStyle(fontSize: 12, color: Colors.grey)),
@@ -150,7 +150,7 @@ class _LinksShellState extends State<LinksShell> {
 
   Widget _hero() => Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Container(
     padding: const EdgeInsets.all(22),
-    decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color.lerp(seedColor, Colors.black, .22)!, seedColor, Color.lerp(seedColor, Colors.white, .30)!]), borderRadius: BorderRadius.circular(28), boxShadow: [BoxShadow(color: seedColor.withOpacity(.24), blurRadius: 22, offset: const Offset(0, 11))]),
+    decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color.lerp(seedColor, Colors.black, .22)!, seedColor, Color.lerp(seedColor, Colors.white, .30)!]), borderRadius: BorderRadius.circular(28), boxShadow: [BoxShadow(color: seedColor.withOpacity(.24), blurRadius: 22, offset: const Offset(0, 11))]),
     child: Stack(children: [
       Positioned(left: -8, top: -12, child: Icon(Icons.auto_awesome_rounded, size: 105, color: Colors.white.withOpacity(.14))),
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
