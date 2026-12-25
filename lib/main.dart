@@ -9,6 +9,8 @@ const bg = Color(0xFFF5F6FC);
 
 TextTheme _vazirmatnTextTheme(TextTheme t) => t.copyWith(
   displayLarge: t.displayLarge?.copyWith(fontFamily: 'Vazirmatn',
+      textTheme: ThemeData(brightness: dark ? Brightness.dark : Brightness.light).textTheme.apply(fontFamily: 'Vazirmatn'),
+      primaryTextTheme: ThemeData(brightness: dark ? Brightness.dark : Brightness.light).primaryTextTheme.apply(fontFamily: 'Vazirmatn'),
       textTheme: _vazirmatnTextTheme(ThemeData(brightness: dark ? Brightness.dark : Brightness.light).textTheme), package: 'popular_fonts_icons'),
   displayMedium: t.displayMedium?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
   displaySmall: t.displaySmall?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
