@@ -475,12 +475,12 @@ class _LinksShellState extends State<LinksShell> {
                 value: cat,
                 decoration: InputDecoration(labelText: _tx('د پلېټفارم کټګوري')),
                 items: cats.map((c) => DropdownMenuItem(value: c.$1, child: Text(_tx(c.$1)))).toList(),
-                onChanged: (v) { if (v != null) update(() => cat = v); },
+                onChanged: (v) { if (v != null) update(() { cat = v; linkType = ''; }); },
               ),
               if (cat == 'ټیلیګرام لینکونه' || cat == 'واټساپ لینکونه' || cat == 'فېسبوک لینکونه' || cat == 'یوټیوب لینکونه') ...[
                 const SizedBox(height: 10),
                 DropdownButtonFormField<String>(
-                  value: linkType.isEmpty ? (cat == 'ټیلیګرام لینکونه' ? 'چینل' : cat == 'واټساپ لینکونه' ? 'ګروپ' : 'فېسبوک پاڼه') : linkType,
+                  value: (cat == 'ټیلیګرام لینکونه' ? ['چینل', 'ګروپ', 'ربات'] : cat == 'واټساپ لینکونه' ? ['ګروپ', 'چینل', 'کمونيټي'] : cat == 'فېسبوک لینکونه' ? ['فېسبوک پاڼه', 'فېسبوک ایډي'] : ['چینل']).contains(linkType) ? linkType : (cat == 'ټیلیګرام لینکونه' ? 'چینل' : cat == 'واټساپ لینکونه' ? 'ګروپ' : cat == 'فېسبوک لینکونه' ? 'فېسبوک پاڼه' : 'چینل'),
                   decoration: InputDecoration(labelText: _tx(cat == 'فېسبوک لینکونه' ? 'د فیسبوک ډول' : cat == 'ټیلیګرام لینکونه' ? 'د ټیلیګرام ډول' : cat == 'واټساپ لینکونه' ? 'د واټساپ ډول' : 'د یوټیوب ډول')),
                   items: (cat == 'ټیلیګرام لینکونه' ? ['چینل', 'ګروپ', 'ربات'] : cat == 'واټساپ لینکونه' ? ['ګروپ', 'چینل', 'کمونيټي'] : cat == 'فېسبوک لینکونه' ? ['فېسبوک پاڼه', 'فېسبوک ایډي'] : ['چینل'])
                       .map((t) => DropdownMenuItem(value: t, child: Text(_tx(t)))).toList(),
@@ -507,7 +507,8 @@ class _LinksShellState extends State<LinksShell> {
                 final parsed = Uri.tryParse(url.text.trim());
                 if (name.text.trim().isEmpty || parsed == null || !parsed.hasScheme || !['http', 'https'].contains(parsed.scheme)) { _snack(_tx('مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.')); return; }
                 if (cat == 'نور لینکونه' && info.text.trim().length < 30) { _snack(_tx('د لینک په اړه معلومات باید لږ تر لږه ۳۰ کرکټرونه وي.')); return; }
-                final selectedType = cat == 'ټیلیګرام لینکونه' ? (linkType.isEmpty ? 'چینل' : linkType) : cat == 'واټساپ لینکونه' ? (linkType.isEmpty ? 'ګروپ' : linkType) : cat == 'فېسبوک لینکونه' ? (linkType.isEmpty ? 'فېسبوک پاڼه' : linkType) : cat == 'یوټیوب لینکونه' ? 'چینل' : '';\n                setState(() => items.insert(0, AppLink(name.text.trim(), desc.text.trim(), url.text.trim(), cat, Icons.link_rounded, seedColor, topic: topic, linkType: selectedType, info: info.text.trim())));
+                final selectedType = cat == 'ټیلیګرام لینکونه' ? (linkType.isEmpty ? 'چینل' : linkType) : cat == 'واټساپ لینکونه' ? (linkType.isEmpty ? 'ګروپ' : linkType) : cat == 'فېسبوک لینکونه' ? (linkType.isEmpty ? 'فېسبوک پاڼه' : linkType) : cat == 'یوټیوب لینکونه' ? 'چینل' : '';
+                setState(() => items.insert(0, AppLink(name.text.trim(), desc.text.trim(), url.text.trim(), cat, Icons.link_rounded, seedColor, topic: topic, linkType: selectedType, info: info.text.trim())));
                 Navigator.pop(sheet);
               }, icon: const Icon(Icons.add_link_rounded), label: Text(_tx('لینک ثبت کړه')))),
             ])))))));
