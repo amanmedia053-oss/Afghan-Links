@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -34,9 +33,7 @@ class _AfghanLinksAppState extends State<AfghanLinksApp> {
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: selectedColor, brightness: dark ? Brightness.dark : Brightness.light),
       scaffoldBackgroundColor: dark ? const Color(0xFF111729) : bg,
-      fontFamily: GoogleFonts.vazirmatn().fontFamily,
-      textTheme: GoogleFonts.vazirmatnTextTheme(ThemeData(brightness: dark ? Brightness.dark : Brightness.light).textTheme),
-      primaryTextTheme: GoogleFonts.vazirmatnTextTheme(ThemeData(brightness: dark ? Brightness.dark : Brightness.light).primaryTextTheme),
+      fontFamily: 'Vazirmatn',
       iconTheme: IconThemeData(color: selectedColor),
       primaryIconTheme: IconThemeData(color: selectedColor),
       floatingActionButtonTheme: FloatingActionButtonThemeData(backgroundColor: selectedColor, foregroundColor: Colors.white),
@@ -129,7 +126,7 @@ class _LinksShellState extends State<LinksShell> {
     SliverToBoxAdapter(child: _header()),
     SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 5, 20, 16), child: TextField(
       controller: search, onChanged: (v) => setState(() => query = v),
-      decoration: InputDecoration(hintText: _tx('د خپلې خوښې لینک ولټوه...'), prefixIcon: const Icon(Icons.search_rounded, color: purple),
+      decoration: InputDecoration(hintText: _tx('د خپلې خوښې لینک ولټوه...'), prefixIcon: Icon(Icons.search_rounded, color: seedColor),
         suffixIcon: IconButton(onPressed: () { search.clear(); setState(() => query = ''); }, icon: const Icon(Icons.close_rounded))),
     ))),
     SliverToBoxAdapter(child: _hero()),
