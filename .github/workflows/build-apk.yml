@@ -14,24 +14,35 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
       - name: Generate Android project
         run: flutter create --platforms=android --org com.amanmedia.afghanlinks .
+
       - name: Remove generated placeholder tests
         run: rm -rf test
+
       - name: Get packages
         run: flutter pub get
+
       - name: Analyze
         run: flutter analyze lib/main.dart --no-fatal-infos
-      - name: Build installable signed APK
-        run: flutter build apk --debug
-      - name: Upload APK
+
+      - name: Build optimized split APKs
+        run: flutter build apk --release --split-per-abi --tree-shake-icons
+
+      - name: Show APK sizes
+        run: ls -lh build/app/outputs/flutter-apk/
+
+      - name: Upload optimized APKs
         uses: actions/upload-artifact@v4
         with:
-          name: da-linkono-app-installable
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: da-linkono-app-release-split
+          path: build/app/outputs/flutter-apk/app-*-release.apk
+          if-no-files-found: error
           retention-days: 14
