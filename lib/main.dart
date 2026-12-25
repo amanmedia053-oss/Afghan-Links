@@ -1001,7 +1001,7 @@ class _AboutAppPage extends StatelessWidget {
       'د خوښې لینکونو د ساتلو اسانتیا':'Save links to your favorites',
       'چټک لټون او د لینک شریکول':'Quick search and link sharing',
       'روښانه او تیاره بڼه او د ژبې انتخاب':'Light and dark themes with language selection',
-      'له موږ سره اړیکه':'Get in touch',
+      'له موږ سره اړیکه':'Get in touch',\n      'برېښنالیک':'Email',\n      'وروسته ورزیاتېږي':'To be added later',
       'د اړیکو رسمي معلومات به په راتلونکې نسخه کې ورزیات شي.':'Official contact details will be added in a future version.',
       'د اپ پېژندپاڼه':'APP PROFILE',
       'نسخه ۱.۰':'Version 1.0',
@@ -1021,7 +1021,7 @@ class _AboutAppPage extends StatelessWidget {
       'د خوښې لینکونو د ساتلو اسانتیا':'امکان ذخیره لینک‌های مورد علاقه',
       'چټک لټون او د لینک شریکول':'جستجوی سریع و اشتراک‌گذاری لینک',
       'روښانه او تیاره بڼه او د ژبې انتخاب':'حالت روشن و تاریک و انتخاب زبان',
-      'له موږ سره اړیکه':'ارتباط با ما',
+      'له موږ سره اړیکه':'ارتباط با ما',\n      'برېښنالیک':'ایمیل',\n      'وروسته ورزیاتېږي':'بعداً اضافه می‌شود',
       'د اړیکو رسمي معلومات به په راتلونکې نسخه کې ورزیات شي.':'اطلاعات رسمی تماس در نسخه آینده افزوده خواهد شد.',
       'د اپ پېژندپاڼه':'معرفی برنامه',
       'نسخه ۱.۰':'نسخه ۱.۰',
@@ -1109,15 +1109,16 @@ class _AboutAppPage extends StatelessWidget {
                   ]),
                 ),
                 const SizedBox(height: 22),
-                const SizedBox(height: 22),
                 _heading(context, tx('له موږ سره اړیکه'), seedColor),
                 Container(
-                  padding: const EdgeInsets.all(17),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: _card(context, seedColor),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Icon(Icons.mail_outline_rounded, color: seedColor, size: 25),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(tx('د اړیکو رسمي معلومات به په راتلونکې نسخه کې ورزیات شي.'), style: TextStyle(color: muted, height: 1.8, fontSize: 12))),
+                  child: Column(children: [
+                    _contactRow(context, Icons.email_outlined, tx('برېښنالیک'), tx('وروسته ورزیاتېږي'), seedColor, muted),
+                    Divider(height: 1, color: seedColor.withOpacity(.12)),
+                    _contactRow(context, Icons.send_rounded, 'Telegram', tx('وروسته ورزیاتېږي'), seedColor, muted),
+                    Divider(height: 1, color: seedColor.withOpacity(.12)),
+                    _contactRow(context, Icons.facebook_rounded, 'Facebook', tx('وروسته ورزیاتېږي'), seedColor, muted),
                   ]),
                 ),
                 const SizedBox(height: 25),
@@ -1135,6 +1136,16 @@ class _AboutAppPage extends StatelessWidget {
       ),
     );
   }
+
+  static Widget _contactRow(BuildContext context, IconData icon, String title, String value, Color color, Color muted) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 13),
+    child: Row(children: [
+      Container(width: 39, height: 39, decoration: BoxDecoration(color: color.withOpacity(.10), borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: color, size: 20)),
+      const SizedBox(width: 12),
+      Expanded(child: Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800))),
+      Text(value, style: TextStyle(color: muted, fontSize: 11)),
+    ]),
+  );
 
   static BoxDecoration _card(BuildContext context, Color color) => BoxDecoration(
     color: Theme.of(context).cardColor,
