@@ -396,6 +396,7 @@ class _LinksShellState extends State<LinksShell> with SingleTickerProviderStateM
       ('کټګورۍ', Icons.grid_view_rounded),
       ('خوښ شوي', Icons.favorite_rounded),
       ('تنظيمات', Icons.settings_rounded),
+      ('د اپ په اړه', Icons.info_rounded),
     ];
     return Drawer(
       width: MediaQuery.of(context).size.width * .84,
@@ -485,7 +486,14 @@ class _LinksShellState extends State<LinksShell> with SingleTickerProviderStateM
                     title: Text(_tx(entries[i].$1), style: TextStyle(fontSize: 13, fontWeight: active ? FontWeight.w900 : FontWeight.w700,
                       color: active ? seedColor : Theme.of(context).textTheme.bodyLarge?.color)),
                     trailing: active ? Icon(Icons.chevron_right_rounded, color: seedColor) : null,
-                    onTap: () { Navigator.pop(context); setState(() => page = i); },
+                    onTap: () {
+                      Navigator.pop(context);
+                      if (entries[i].$1 == 'د اپ په اړه') {
+                        _openAbout();
+                      } else {
+                        setState(() => page = i);
+                      }
+                    },
                   ),
                 ),
               );
@@ -811,18 +819,23 @@ class _LinksShellState extends State<LinksShell> with SingleTickerProviderStateM
       _setting(
         Icons.info_outline_rounded,
         _tx('د اپ په اړه'),
-        'Afghan Links • نسخه 1.0',
-        () => showAboutDialog(
-          context: context,
-          applicationName: 'Afghan Links',
-          applicationVersion: '1.0',
-          applicationLegalese: 'ستاسو ګټور لینکونه په یوه ځای کې.',
-        ),
+        _tx('د جوړوونکي، موخې او اړیکو معلومات'),
+        () => _openAbout(),
       ),
       const SizedBox(height: 12),
       Center(child: Text(_tx('Afghan Links'), style: TextStyle(color: Theme.of(context).hintColor, fontSize: 11))),
     ],
   );
+
+  void _openAbout() {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => _AboutAppPage(
+        dark: widget.dark,
+        seedColor: seedColor,
+        language: language,
+      ),
+    ));
+  }
 
   Widget _pageTitle(String title, String subtitle) => Padding(padding: const EdgeInsets.fromLTRB(20, 25, 20, 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Text(title, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
@@ -965,4 +978,205 @@ class _LinksShellState extends State<LinksShell> with SingleTickerProviderStateM
   }
 
   void _snack(String value) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(value)));
+}
+
+
+class _AboutAppPage extends StatelessWidget {
+  const _AboutAppPage({required this.dark, required this.seedColor, required this.language});
+  final bool dark;
+  final Color seedColor;
+  final String language;
+
+  String tx(String ps) {
+    const en = {
+      'د اپ په اړه':'About the app',
+      'د جوړوونکي پېژندنه':'Meet the creator',
+      'عبيدالله غفاري':'Obaidullah Ghafari',
+      'د Afghan Links جوړوونکی':'Creator of Afghan Links',
+      'Afghan Links د دې لپاره جوړ شوی چې ګټورې ویب‌پاڼې او ټولنیز لینکونه په یوه منظم، اسانه او ښکلي ځای کې راټول کړي. موخه دا ده چې کاروونکي د زده کړې، کار، ډیزاین، معلوماتو او اړیکو لپاره اړین سرچینې ژر ومومي.':'Afghan Links was created to bring useful websites and social links together in one organized, accessible place. Its goal is to help people quickly discover resources for learning, work, design, information and communication.',
+      'د جوړوونکي په اړه':'About the creator',
+      'عبيدالله غفاري د Afghan Links د جوړولو تر شا تخلیقي فکر او هڅه ده. دا پروژه د ډیجیټلي سرچینو د موندلو اسانتیا او د کاروونکو د وخت سپما لپاره پیل شوې ده.':'Obaidullah Ghafari is the creative effort behind Afghan Links. This project was started to make discovering digital resources easier and help users save time.',
+      'د اپ ځانګړنې':'What makes the app useful',
+      'ګټور لینکونه په کټګوریو او موضوعاتو کې':'Useful links organized by categories and topics',
+      'د خوښې لینکونو د ساتلو اسانتیا':'Save links to your favorites',
+      'چټک لټون او د لینک شریکول':'Quick search and link sharing',
+      'روښانه او تیاره بڼه او د ژبې انتخاب':'Light and dark themes with language selection',
+      'له موږ سره اړیکه':'Get in touch',
+      'د اړیکو رسمي معلومات به په راتلونکې نسخه کې ورزیات شي.':'Official contact details will be added in a future version.',
+      'د اپ پېژندپاڼه':'APP PROFILE',
+      'نسخه ۱.۰':'Version 1.0',
+      'جوړ شوی په مینه':'Made with care',
+      'ټول حقونه خوندي دي':'All rights reserved',
+    };
+    const fa = {
+      'د اپ په اړه':'درباره برنامه',
+      'د جوړوونکي پېژندنه':'آشنایی با سازنده',
+      'عبيدالله غفاري':'عبیدالله غفاری',
+      'د Afghan Links جوړوونکی':'سازنده Afghan Links',
+      'Afghan Links د دې لپاره جوړ شوی چې ګټورې ویب‌پاڼې او ټولنیز لینکونه په یوه منظم، اسانه او ښکلي ځای کې راټول کړي. موخه دا ده چې کاروونکي د زده کړې، کار، ډیزاین، معلوماتو او اړیکو لپاره اړین سرچینې ژر ومومي.':'Afghan Links برای گردآوری وب‌سایت‌ها و پیوندهای مفید در یک فضای منظم و زیبا ساخته شده است تا کاربران منابع آموزشی، کاری و ارتباطی را آسان‌تر پیدا کنند.',
+      'د جوړوونکي په اړه':'درباره سازنده',
+      'عبيدالله غفاري د Afghan Links د جوړولو تر شا تخلیقي فکر او هڅه ده. دا پروژه د ډیجیټلي سرچینو د موندلو اسانتیا او د کاروونکو د وخت سپما لپاره پیل شوې ده.':'عبیدالله غفاری سازنده Afghan Links است. این پروژه برای آسان‌سازی یافتن منابع دیجیتالی و صرفه‌جویی در وقت کاربران آغاز شده است.',
+      'د اپ ځانګړنې':'ویژگی‌های برنامه',
+      'ګټور لینکونه په کټګوریو او موضوعاتو کې':'لینک‌های مفید بر اساس دسته‌بندی و موضوع',
+      'د خوښې لینکونو د ساتلو اسانتیا':'امکان ذخیره لینک‌های مورد علاقه',
+      'چټک لټون او د لینک شریکول':'جستجوی سریع و اشتراک‌گذاری لینک',
+      'روښانه او تیاره بڼه او د ژبې انتخاب':'حالت روشن و تاریک و انتخاب زبان',
+      'له موږ سره اړیکه':'ارتباط با ما',
+      'د اړیکو رسمي معلومات به په راتلونکې نسخه کې ورزیات شي.':'اطلاعات رسمی تماس در نسخه آینده افزوده خواهد شد.',
+      'د اپ پېژندپاڼه':'معرفی برنامه',
+      'نسخه ۱.۰':'نسخه ۱.۰',
+      'جوړ شوی په مینه':'با علاقه ساخته شده',
+      'ټول حقونه خوندي دي':'تمام حقوق محفوظ است',
+    };
+    return language == 'en' ? (en[ps] ?? ps) : language == 'fa' ? (fa[ps] ?? ps) : ps;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).colorScheme.onSurface;
+    final muted = Theme.of(context).hintColor;
+    return Directionality(
+      textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(tx('د اپ په اړه'), style: const TextStyle(fontWeight: FontWeight.w900)),
+          centerTitle: true,
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+        ),
+        body: CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+              sliver: SliverList(delegate: SliverChildListDelegate([
+                Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    gradient: LinearGradient(
+                      begin: Alignment.topRight,
+                      end: Alignment.bottomLeft,
+                      colors: [seedColor, Color.lerp(seedColor, Colors.black, .42)!],
+                    ),
+                    boxShadow: [BoxShadow(color: seedColor.withOpacity(.27), blurRadius: 25, offset: const Offset(0, 12))],
+                  ),
+                  child: Column(children: [
+                    Container(
+                      width: 94, height: 94,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(.17),
+                        borderRadius: BorderRadius.circular(29),
+                        border: Border.all(color: Colors.white.withOpacity(.5), width: 1.4),
+                      ),
+                      child: const Icon(Icons.link_rounded, color: Colors.white, size: 55),
+                    ),
+                    const SizedBox(height: 17),
+                    const Text('Afghan Links', style: TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 7),
+                    Text(tx('د اپ پېژندپاڼه'), style: const TextStyle(color: Colors.white70, fontSize: 11, letterSpacing: 1.3, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 15),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                      decoration: BoxDecoration(color: Colors.white.withOpacity(.15), borderRadius: BorderRadius.circular(30)),
+                      child: Text(tx('نسخه ۱.۰'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 11)),
+                    ),
+                  ]),
+                ),
+                const SizedBox(height: 25),
+                _heading(context, tx('د جوړوونکي پېژندنه'), seedColor),
+                Container(
+                  padding: const EdgeInsets.all(19),
+                  decoration: _card(context, seedColor),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [
+                      Container(width: 58, height: 58, decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: [seedColor, Color.lerp(seedColor, Colors.white, .35)!]),
+                        borderRadius: BorderRadius.circular(19)),
+                        child: const Icon(Icons.person_rounded, color: Colors.white, size: 34)),
+                      const SizedBox(width: 13),
+                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(tx('عبيدالله غفاري'), style: TextStyle(color: text, fontSize: 19, fontWeight: FontWeight.w900)),
+                        const SizedBox(height: 4),
+                        Text(tx('د Afghan Links جوړوونکی'), style: TextStyle(color: muted, fontSize: 11)),
+                      ])),
+                      Icon(Icons.verified_rounded, color: seedColor, size: 23),
+                    ]),
+                    const SizedBox(height: 16),
+                    Text(tx('د جوړوونکي په اړه'), style: TextStyle(color: seedColor, fontWeight: FontWeight.w900, fontSize: 14)),
+                    const SizedBox(height: 7),
+                    Text(tx('عبيدالله غفاري د Afghan Links د جوړولو تر شا تخلیقي فکر او هڅه ده. دا پروژه د ډیجیټلي سرچینو د موندلو اسانتیا او د کاروونکو د وخت سپما لپاره پیل شوې ده.'), style: TextStyle(color: muted, height: 1.9, fontSize: 12)),
+                  ]),
+                ),
+                const SizedBox(height: 22),
+                _heading(context, tx('د اپ په اړه'), seedColor),
+                Container(
+                  padding: const EdgeInsets.all(19),
+                  decoration: _card(context, seedColor),
+                  child: Text(tx('Afghan Links د دې لپاره جوړ شوی چې ګټورې ویب‌پاڼې او ټولنیز لینکونه په یوه منظم، اسانه او ښکلي ځای کې راټول کړي. موخه دا ده چې کاروونکي د زده کړې، کار، ډیزاین، معلوماتو او اړیکو لپاره اړین سرچینې ژر ومومي.'), style: TextStyle(color: muted, height: 1.95, fontSize: 13)),
+                ),
+                const SizedBox(height: 22),
+                _heading(context, tx('د اپ ځانګړنې'), seedColor),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  decoration: _card(context, seedColor),
+                  child: Column(children: [
+                    _feature(context, Icons.category_rounded, tx('ګټور لینکونه په کټګوریو او موضوعاتو کې'), seedColor),
+                    _feature(context, Icons.favorite_rounded, tx('د خوښې لینکونو د ساتلو اسانتیا'), seedColor),
+                    _feature(context, Icons.search_rounded, tx('چټک لټون او د لینک شریکول'), seedColor),
+                    _feature(context, Icons.palette_rounded, tx('روښانه او تیاره بڼه او د ژبې انتخاب'), seedColor),
+                  ]),
+                ),
+                const SizedBox(height: 22),
+                _heading(context, tx('له موږ سره اړیکه'), seedColor),
+                Container(
+                  padding: const EdgeInsets.all(17),
+                  decoration: _card(context, seedColor),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Icon(Icons.mail_outline_rounded, color: seedColor, size: 25),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(tx('د اړیکو رسمي معلومات به په راتلونکې نسخه کې ورزیات شي.'), style: TextStyle(color: muted, height: 1.8, fontSize: 12))),
+                  ]),
+                ),
+                const SizedBox(height: 25),
+                Center(child: Column(children: [
+                  Icon(Icons.auto_awesome_rounded, color: seedColor, size: 22),
+                  const SizedBox(height: 8),
+                  Text(tx('جوړ شوی په مینه'), style: TextStyle(color: muted, fontSize: 11, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 5),
+                  Text('© Afghan Links • ' + tx('ټول حقونه خوندي دي'), style: TextStyle(color: muted.withOpacity(.7), fontSize: 9)),
+                ])),
+              ])),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static BoxDecoration _card(BuildContext context, Color color) => BoxDecoration(
+    color: Theme.of(context).cardColor,
+    borderRadius: BorderRadius.circular(23),
+    border: Border.all(color: color.withOpacity(.14)),
+    boxShadow: [BoxShadow(color: Colors.black.withOpacity(.035), blurRadius: 16, offset: const Offset(0, 6))],
+  );
+
+  static Widget _heading(BuildContext context, String title, Color color) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(children: [
+      Container(width: 4, height: 20, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(8))),
+      const SizedBox(width: 9),
+      Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+    ]),
+  );
+
+  static Widget _feature(BuildContext context, IconData icon, String title, Color color) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 11),
+    child: Row(children: [
+      Container(width: 36, height: 36, decoration: BoxDecoration(color: color.withOpacity(.10), borderRadius: BorderRadius.circular(12)), child: Icon(icon, color: color, size: 19)),
+      const SizedBox(width: 11),
+      Expanded(child: Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700))),
+      Icon(Icons.check_circle_rounded, color: color.withOpacity(.7), size: 17),
+    ]),
+  );
 }
