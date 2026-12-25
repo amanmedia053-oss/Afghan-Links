@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -90,22 +91,22 @@ class _LinksShellState extends State<LinksShell> {
   String query = '';
   final search = TextEditingController();
   final cats = const [
-    ('ټیلیګرام لینکونه', Icons.send_rounded, Color(0xFF229ED9)),
-    ('واټساپ لینکونه', Icons.chat_rounded, Color(0xFF25D366)),
-    ('فېسبوک لینکونه', Icons.facebook_rounded, Color(0xFF1877F2)),
-    ('انسټاګرام لینکونه', Icons.camera_alt_rounded, Color(0xFFE4405F)),
-    ('یوټیوب لینکونه', Icons.play_circle_fill_rounded, Color(0xFFFF0033)),
-    ('ټیک ټاک لینکونه', Icons.music_note_rounded, Color(0xFF252525)),
+    ('ټیلیګرام لینکونه', FontAwesomeIcons.telegram, Color(0xFF229ED9)),
+    ('واټساپ لینکونه', FontAwesomeIcons.whatsapp, Color(0xFF25D366)),
+    ('فېسبوک لینکونه', FontAwesomeIcons.facebookF, Color(0xFF1877F2)),
+    ('انسټاګرام لینکونه', FontAwesomeIcons.instagram, Color(0xFFE4405F)),
+    ('یوټیوب لینکونه', FontAwesomeIcons.youtube, Color(0xFFFF0033)),
+    ('ټیک ټاک لینکونه', FontAwesomeIcons.tiktok, Color(0xFF252525)),
     ('نور لینکونه', Icons.apps_rounded, Color(0xFF8B70E8)),
   ];
   final topics = const ['تعليمي', 'ورزشي', 'تفريحي', 'ټکنالوژي', 'خبرونه', 'روغتيا', 'کاروبار', 'ديني', 'هنر او کلتور', 'سفر او ګرځندوی', 'ټولنيزې اړيکې', 'موسيقي', 'لوبې', 'نور'];
   late final items = <AppLink>[
-    AppLink('Telegram', 'د پیغامونو، چینلونو او ګروپونو لپاره.', 'https://telegram.org', 'ټیلیګرام لینکونه', Icons.send_rounded, const Color(0xFF229ED9), favorite: true, topic: 'تعليمي'),
-    AppLink('WhatsApp', 'د پیغامونو، غږیزو او ویډیويي اړیکو لپاره.', 'https://www.whatsapp.com', 'واټساپ لینکونه', Icons.chat_rounded, const Color(0xFF25D366), favorite: true, topic: 'ټولنيزې اړيکې'),
-    AppLink('Facebook', 'له ملګرو سره اړیکې، پاڼې او ډلې.', 'https://www.facebook.com', 'فېسبوک لینکونه', Icons.facebook_rounded, const Color(0xFF1877F2), topic: 'ټولنيزې اړيکې'),
-    AppLink('Instagram', 'انځورونه، کیسې او لنډې ویډیوګانې شریکې کړئ.', 'https://www.instagram.com', 'انسټاګرام لینکونه', Icons.camera_alt_rounded, const Color(0xFFE4405F), topic: 'هنر او کلتور'),
-    AppLink('YouTube', 'ویډیوګانې وګورئ او خپل چینل جوړ کړئ.', 'https://www.youtube.com', 'یوټیوب لینکونه', Icons.play_circle_fill_rounded, const Color(0xFFFF0033), topic: 'تفريحي'),
-    AppLink('TikTok', 'لنډې ویډیوګانې وګورئ او شریکې یې کړئ.', 'https://www.tiktok.com', 'ټیک ټاک لینکونه', Icons.music_note_rounded, const Color(0xFF252525), topic: 'تفريحي'),
+    AppLink('Telegram', 'د پیغامونو، چینلونو او ګروپونو لپاره.', 'https://telegram.org', 'ټیلیګرام لینکونه', FontAwesomeIcons.telegram, const Color(0xFF229ED9), favorite: true, topic: 'تعليمي'),
+    AppLink('WhatsApp', 'د پیغامونو، غږیزو او ویډیويي اړیکو لپاره.', 'https://www.whatsapp.com', 'واټساپ لینکونه', FontAwesomeIcons.whatsapp, const Color(0xFF25D366), favorite: true, topic: 'ټولنيزې اړيکې'),
+    AppLink('Facebook', 'له ملګرو سره اړیکې، پاڼې او ډلې.', 'https://www.facebook.com', 'فېسبوک لینکونه', FontAwesomeIcons.facebookF, const Color(0xFF1877F2), topic: 'ټولنيزې اړيکې'),
+    AppLink('Instagram', 'انځورونه، کیسې او لنډې ویډیوګانې شریکې کړئ.', 'https://www.instagram.com', 'انسټاګرام لینکونه', FontAwesomeIcons.instagram, const Color(0xFFE4405F), topic: 'هنر او کلتور'),
+    AppLink('YouTube', 'ویډیوګانې وګورئ او خپل چینل جوړ کړئ.', 'https://www.youtube.com', 'یوټیوب لینکونه', FontAwesomeIcons.youtube, const Color(0xFFFF0033), topic: 'تفريحي'),
+    AppLink('TikTok', 'لنډې ویډیوګانې وګورئ او شریکې یې کړئ.', 'https://www.tiktok.com', 'ټیک ټاک لینکونه', FontAwesomeIcons.tiktok, const Color(0xFF252525), topic: 'تفريحي'),
     AppLink('Canva', 'د پوسټر، لوګو او ښکلو ډیزاینونو جوړولو وسیله.', 'https://www.canva.com', 'نور لینکونه', Icons.brush_rounded, const Color(0xFF826DE0), favorite: true, topic: 'هنر او کلتور'),
     AppLink('Pexels', 'وړیا عکسونه او ویډیوګانې په لوړ کیفیت.', 'https://www.pexels.com', 'نور لینکونه', Icons.photo_library_rounded, const Color(0xFF20B99D), topic: 'هنر او کلتور'),
     AppLink('Google Fonts', 'د پروژو لپاره ښکلي او وړیا فونټونه.', 'https://fonts.google.com', 'نور لینکونه', Icons.font_download_rounded, const Color(0xFF4E9CEB), favorite: true, topic: 'ټکنالوژي'),
@@ -257,12 +258,12 @@ class _LinksShellState extends State<LinksShell> {
         return InkWell(borderRadius: BorderRadius.circular(23), onTap: () => setState(() => category = category == c.$1 ? 'ټول' : c.$1),
           child: Container(decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(23), border: Border.all(color: category == c.$1 ? seedColor : seedColor.withOpacity(.12))),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Container(width: 62, height: 62, decoration: BoxDecoration(color: c.$3.withOpacity(.13), borderRadius: BorderRadius.circular(20)), child: Icon(c.$2, color: seedColor, size: 31)),
-              const SizedBox(height: 12), Text(_tx(c.$1), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
-              Text(_tx('لینکونه وپلټئ'), style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor)),
+              Container(width: 48, height: 48, decoration: BoxDecoration(color: c.$3.withOpacity(.13), borderRadius: BorderRadius.circular(16)), child: Center(child: FaIcon(c.$2, color: c.$3, size: 25))),
+              const SizedBox(height: 7), Text(_tx(c.$1), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, height: 1.2, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 2), Text(_tx('لینکونه وپلټئ'), textAlign: TextAlign.center, style: TextStyle(fontSize: 9, color: Theme.of(context).hintColor)),
             ])));
       }, childCount: cats.length),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10, childAspectRatio: .88),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 9, mainAxisSpacing: 9, childAspectRatio: 1.02),
     )),
     SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 10), child: Text(_tx('موضوعات'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)))),
     SliverToBoxAdapter(child: SizedBox(height: 48, child: ListView.separated(
