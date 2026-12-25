@@ -1167,13 +1167,4 @@ class _AboutAppPage extends StatelessWidget {
     ]),
   );
 
-  static Widget _feature(BuildContext context, IconData icon, String title, Color color) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 11),
-    child: Row(children: [
-      Container(width: 36, height: 36, decoration: BoxDecoration(color: color.withOpacity(.10), borderRadius: BorderRadius.circular(12)), child: Icon(icon, color: color, size: 19)),
-      const SizedBox(width: 11),
-      Expanded(child: Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700))),
-      Icon(Icons.check_circle_rounded, color: color.withOpacity(.7), size: 17),
-    ]),
-  );
 }
