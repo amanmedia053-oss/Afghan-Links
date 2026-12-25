@@ -224,7 +224,32 @@ class _AnimatedLinksSplashState extends State<AnimatedLinksSplash>
                           BoxShadow(color: base.withOpacity(.30), blurRadius: 38, spreadRadius: 3, offset: const Offset(0, 14)),
                         ],
                       ),
-                      child: const Icon(Icons.link_rounded, color: Colors.white, size: 54),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Positioned(
+                            width: 76, height: 76,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(color: Colors.white.withOpacity(.20), width: 1.2),
+                              ),
+                            ),
+                          ),
+                          Transform.rotate(
+                            angle: -.55,
+                            child: const Icon(Icons.link_rounded, color: Colors.white, size: 59),
+                          ),
+                          const Positioned(
+                            top: 15, right: 17,
+                            child: Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 19),
+                          ),
+                          Positioned(
+                            bottom: 15, left: 17,
+                            child: Icon(Icons.circle, color: Colors.white.withOpacity(.75), size: 7),
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 25),
                     Text(
