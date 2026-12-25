@@ -88,7 +88,7 @@ class _LinksShellState extends State<LinksShell> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [_home(), _categories(), _favorites()];
+    final pages = [_home(), _categories(), _favorites(), _settings()];
     return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
       body: SafeArea(child: AnimatedSwitcher(duration: const Duration(milliseconds: 250), child: pages[page])),
       floatingActionButton: page < 2 ? FloatingActionButton.extended(
@@ -208,6 +208,87 @@ class _LinksShellState extends State<LinksShell> {
     _grid(visible), const SliverToBoxAdapter(child: SizedBox(height: 90)),
   ]);
 
+  Widget _settings() => ListView(
+    key: const ValueKey('settings'),
+    padding: const EdgeInsets.fromLTRB(20, 25, 20, 30),
+    children: [
+      _pageTitle('تنظیمات', 'د اپ بڼه او نور انتخابونه تنظیم کړئ'),
+      Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topRight,
+            end: Alignment.bottomLeft,
+            colors: [Color(0xFF5142B8), Color(0xFF9285EF)],
+          ),
+          borderRadius: BorderRadius.circular(25),
+          boxShadow: [BoxShadow(color: purple.withOpacity(.20), blurRadius: 18, offset: const Offset(0, 8))],
+        ),
+        child: Row(children: [
+          Container(
+            width: 52, height: 52,
+            decoration: BoxDecoration(color: Colors.white.withOpacity(.18), borderRadius: BorderRadius.circular(17)),
+            child: const Icon(Icons.tune_rounded, color: Colors.white, size: 28),
+          ),
+          const SizedBox(width: 13),
+          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('ستاسو اپ، ستاسو خوښه', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
+            SizedBox(height: 4),
+            Text('تنظیمات په خپله خوښه بدل کړئ', style: TextStyle(color: Colors.white70, fontSize: 11)),
+          ])),
+        ]),
+      ),
+      const SizedBox(height: 24),
+      const Padding(
+        padding: EdgeInsets.only(bottom: 10, right: 4),
+        child: Text('بڼه او نمایش', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+      ),
+      _setting(
+        Icons.dark_mode_rounded,
+        'تیاره بڼه',
+        widget.dark ? 'تیاره بڼه فعاله ده' : 'روښانه بڼه فعاله ده',
+        () => widget.onDark(!widget.dark),
+        trailing: Switch(value: widget.dark, onChanged: widget.onDark),
+      ),
+      _setting(
+        Icons.palette_outlined,
+        'د اپ رنګ',
+        'ارغواني اصلي رنګ',
+        () => _snack('د رنګونو نور انتخابونه به په راتلونکې نسخه کې اضافه شي.'),
+      ),
+      const SizedBox(height: 15),
+      const Padding(
+        padding: EdgeInsets.only(bottom: 10, right: 4),
+        child: Text('عمومي', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+      ),
+      _setting(
+        Icons.language_rounded,
+        'ژبه',
+        'پښتو',
+        () => _snack('اوس مهال د اپ ژبه پښتو ده.'),
+      ),
+      _setting(
+        Icons.notifications_none_rounded,
+        'خبرتیاوې',
+        'د خبرتیاوو تنظیمات',
+        () => _snack('خبرتیاوې به د خدمت له نښلولو وروسته فعالې شي.'),
+      ),
+      _setting(
+        Icons.info_outline_rounded,
+        'د اپ په اړه',
+        'د لینکونو اپ • نسخه 1.0',
+        () => showAboutDialog(
+          context: context,
+          applicationName: 'د لینکونو اپ',
+          applicationVersion: '1.0',
+          applicationLegalese: 'ستاسو ګټور لینکونه په یوه ځای کې.',
+        ),
+      ),
+      const SizedBox(height: 12),
+      Center(child: Text('د لینکونو اپ', style: TextStyle(color: Theme.of(context).hintColor, fontSize: 11))),
+    ],
+  );
+
   Widget _pageTitle(String title, String subtitle) => Padding(padding: const EdgeInsets.fromLTRB(20, 25, 20, 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Text(title, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
     const SizedBox(height: 5), Text(subtitle, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
@@ -218,10 +299,10 @@ class _LinksShellState extends State<LinksShell> {
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)), subtitle: Text(sub, style: const TextStyle(fontSize: 11)), trailing: trailing ?? const Icon(Icons.chevron_left_rounded)));
 
   Widget _nav() {
-    const labels = ['کور', 'کټګورۍ', 'خوښ شوي'];
-    const icons = [Icons.home_rounded, Icons.grid_view_rounded, Icons.favorite_rounded];
+    const labels = ['کور', 'کټګورۍ', 'خوښ شوي', 'تنظیمات'];
+    const icons = [Icons.home_rounded, Icons.grid_view_rounded, Icons.favorite_rounded, Icons.settings_rounded];
     return Container(decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: const BorderRadius.vertical(top: Radius.circular(25)), boxShadow: [BoxShadow(color: Colors.black.withOpacity(.06), blurRadius: 20, offset: const Offset(0, -5))]),
-      child: SafeArea(top: false, child: Padding(padding: const EdgeInsets.fromLTRB(10, 9, 10, 7), child: Row(children: List.generate(3, (i) {
+      child: SafeArea(top: false, child: Padding(padding: const EdgeInsets.fromLTRB(10, 9, 10, 7), child: Row(children: List.generate(4, (i) {
         final active = page == i;
         return Expanded(child: InkWell(borderRadius: BorderRadius.circular(18), onTap: () => setState(() { page = i; if (i != 1) category = 'ټول'; }),
           child: AnimatedContainer(duration: const Duration(milliseconds: 220), padding: const EdgeInsets.symmetric(vertical: 8), decoration: BoxDecoration(color: active ? purple.withOpacity(.11) : Colors.transparent, borderRadius: BorderRadius.circular(18)),
@@ -229,7 +310,8 @@ class _LinksShellState extends State<LinksShell> {
               Icon(icons[i], color: active ? purple : Theme.of(context).hintColor, size: 22), const SizedBox(height: 3),
               Text(labels[i], style: TextStyle(fontSize: 10, fontWeight: active ? FontWeight.w900 : FontWeight.w600, color: active ? purple : Theme.of(context).hintColor)),
             ]))));
-      }))));
+      })))));
+  }
 
   void _details(AppLink item) {
     showModalBottomSheet(context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
