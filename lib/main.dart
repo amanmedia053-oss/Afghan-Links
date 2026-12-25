@@ -353,7 +353,7 @@ class _LinksShellState extends State<LinksShell> {
                 setState(() => items.insert(0, AppLink(name.text.trim(), desc.text.trim(), url.text.trim(), cat, Icons.link_rounded, purple)));
                 Navigator.pop(sheet);
               }, icon: const Icon(Icons.add_link_rounded), label: const Text('لینک ثبت کړه'))),
-            ]))))));
+            ])))))));
   }
 
   void _snack(String value) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(value)));
