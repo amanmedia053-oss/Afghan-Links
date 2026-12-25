@@ -7,6 +7,26 @@ void main() => runApp(const AfghanLinksApp());
 const purple = Color(0xFF6856D9);
 const bg = Color(0xFFF5F6FC);
 
+TextTheme _vazirmatnTextTheme(TextTheme t) => t.copyWith(
+  displayLarge: t.displayLarge?.copyWith(fontFamily: 'Vazirmatn',
+      textTheme: _vazirmatnTextTheme(ThemeData(brightness: dark ? Brightness.dark : Brightness.light).textTheme), package: 'popular_fonts_icons'),
+  displayMedium: t.displayMedium?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  displaySmall: t.displaySmall?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  headlineLarge: t.headlineLarge?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  headlineMedium: t.headlineMedium?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  headlineSmall: t.headlineSmall?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  titleLarge: t.titleLarge?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  titleMedium: t.titleMedium?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  titleSmall: t.titleSmall?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  bodyLarge: t.bodyLarge?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  bodyMedium: t.bodyMedium?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  bodySmall: t.bodySmall?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  labelLarge: t.labelLarge?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  labelMedium: t.labelMedium?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+  labelSmall: t.labelSmall?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
+);
+
+
 class AppLink {
   AppLink(this.name, this.desc, this.url, this.category, this.icon, this.color, {this.favorite = false});
   final String name, desc, url, category;
