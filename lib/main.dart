@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:share_plus/share_plus.dart';
@@ -44,6 +46,23 @@ class _AfghanLinksAppState extends State<AfghanLinksApp> {
   bool dark = false;
   Color selectedColor = purple;
   String language = 'ps';
+  bool showSplash = true;
+  Timer? splashTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    splashTimer = Timer(const Duration(milliseconds: 2600), () {
+      if (mounted) setState(() => showSplash = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    splashTimer?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -66,8 +85,200 @@ class _AfghanLinksAppState extends State<AfghanLinksApp> {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
       ),
     ),
-    home: LinksShell(dark: dark, onDark: (v) => setState(() => dark = v), seedColor: selectedColor, onSeedColor: (v) => setState(() => selectedColor = v), language: language, onLanguage: (v) => setState(() => language = v)),
+    home: showSplash ? AnimatedLinksSplash(seedColor: selectedColor, dark: dark) : LinksShell(dark: dark, onDark: (v) => setState(() => dark = v), seedColor: selectedColor, onSeedColor: (v) => setState(() => selectedColor = v), language: language, onLanguage: (v) => setState(() => language = v)),
   );
+}
+
+class AnimatedLinksSplash extends StatefulWidget {
+  const AnimatedLinksSplash({super.key, required this.seedColor, required this.dark});
+  final Color seedColor;
+  final bool dark;
+
+  @override
+  State<AnimatedLinksSplash> createState() => _AnimatedLinksSplashState();
+}
+
+class _AnimatedLinksSplashState extends State<AnimatedLinksSplash>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController motion = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 9),
+  )..repeat();
+
+  final List<({IconData icon, double x, double y, double size, double phase, double drift})> marks = [
+    (icon: FontAwesomeIcons.telegram, x: .12, y: .13, size: 34, phase: .2, drift: 15),
+    (icon: FontAwesomeIcons.whatsapp, x: .78, y: .12, size: 31, phase: 1.1, drift: 12),
+    (icon: FontAwesomeIcons.youtube, x: .88, y: .30, size: 36, phase: 2.0, drift: 17),
+    (icon: FontAwesomeIcons.instagram, x: .10, y: .38, size: 32, phase: 2.8, drift: 13),
+    (icon: FontAwesomeIcons.facebookF, x: .82, y: .52, size: 29, phase: 3.5, drift: 16),
+    (icon: FontAwesomeIcons.tiktok, x: .16, y: .66, size: 35, phase: 4.2, drift: 14),
+    (icon: Icons.link_rounded, x: .70, y: .76, size: 33, phase: 5.0, drift: 18),
+    (icon: Icons.school_rounded, x: .42, y: .10, size: 25, phase: 5.8, drift: 11),
+    (icon: Icons.work_outline_rounded, x: .48, y: .87, size: 27, phase: .8, drift: 14),
+    (icon: Icons.photo_camera_rounded, x: .91, y: .68, size: 26, phase: 1.7, drift: 12),
+    (icon: Icons.music_note_rounded, x: .04, y: .84, size: 25, phase: 2.6, drift: 15),
+    (icon: Icons.travel_explore_rounded, x: .57, y: .25, size: 23, phase: 3.4, drift: 10),
+    (icon: Icons.auto_awesome_rounded, x: .29, y: .25, size: 22, phase: 4.4, drift: 12),
+    (icon: Icons.language_rounded, x: .32, y: .76, size: 26, phase: 5.4, drift: 16),
+    (icon: Icons.favorite_rounded, x: .94, y: .89, size: 22, phase: 6.1, drift: 10),
+    (icon: Icons.grid_view_rounded, x: .03, y: .53, size: 24, phase: 1.4, drift: 13),
+  ];
+
+  @override
+  void dispose() {
+    motion.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final base = widget.seedColor;
+    final background = widget.dark
+        ? Color.lerp(base, const Color(0xFF090D19), .78)!
+        : Color.lerp(base, Colors.white, .91)!;
+    final foreground = widget.dark ? Colors.white : Color.lerp(base, Colors.black, .18)!;
+
+    return Scaffold(
+      body: AnimatedContainer(
+        duration: const Duration(milliseconds: 450),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(background, base, widget.dark ? .30 : .12)!,
+              background,
+              Color.lerp(background, base, widget.dark ? .20 : .18)!,
+            ],
+          ),
+        ),
+        child: LayoutBuilder(builder: (context, box) {
+          return Stack(
+            clipBehavior: Clip.hardEdge,
+            children: [
+              Positioned(
+                width: box.maxWidth * .82,
+                height: box.maxWidth * .82,
+                left: -box.maxWidth * .30,
+                top: box.maxHeight * .12,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: base.withOpacity(widget.dark ? .15 : .10),
+                  ),
+                ),
+              ),
+              Positioned(
+                width: box.maxWidth * .9,
+                height: box.maxWidth * .9,
+                right: -box.maxWidth * .36,
+                bottom: box.maxHeight * .04,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: base.withOpacity(widget.dark ? .17 : .12),
+                  ),
+                ),
+              ),
+              ...marks.asMap().entries.map((entry) {
+                final i = entry.key;
+                final mark = entry.value;
+                return AnimatedBuilder(
+                  animation: motion,
+                  builder: (context, child) {
+                    final t = motion.value * math.pi * 2 + mark.phase;
+                    final dx = math.sin(t) * mark.drift;
+                    final dy = math.cos(t * .82) * mark.drift * .78;
+                    final rotation = math.sin(t * .55) * .20;
+                    return Positioned(
+                      left: box.maxWidth * mark.x - mark.size / 2 + dx,
+                      top: box.maxHeight * mark.y - mark.size / 2 + dy,
+                      child: Transform.rotate(
+                        angle: rotation,
+                        child: Opacity(
+                          opacity: .13 + (math.sin(t) + 1) * .09,
+                          child: child,
+                        ),
+                      ),
+                    );
+                  },
+                  child: Icon(mark.icon, size: mark.size, color: foreground),
+                );
+              }),
+              Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 104,
+                      height: 104,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(32),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [base, Color.lerp(base, Colors.white, .36)!],
+                        ),
+                        border: Border.all(color: Colors.white.withOpacity(.42), width: 1.4),
+                        boxShadow: [
+                          BoxShadow(color: base.withOpacity(.30), blurRadius: 38, spreadRadius: 3, offset: const Offset(0, 14)),
+                        ],
+                      ),
+                      child: const Icon(Icons.link_rounded, color: Colors.white, size: 54),
+                    ),
+                    const SizedBox(height: 25),
+                    Text(
+                      'Afghan Links',
+                      style: TextStyle(
+                        color: foreground,
+                        fontSize: 29,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: .4,
+                      ),
+                    ),
+                    const SizedBox(height: 9),
+                    Text(
+                      'ټول ګټور لینکونه، په یوه ځای کې',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: foreground.withOpacity(.72),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 34),
+                    SizedBox(
+                      width: 34,
+                      height: 34,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        valueColor: AlwaysStoppedAnimation<Color>(base),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                bottom: 30,
+                left: 0,
+                right: 0,
+                child: Text(
+                  'DISCOVER • CONNECT • EXPLORE',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: foreground.withOpacity(.42),
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 2.1,
+                  ),
+                ),
+              ),
+            ],
+          );
+        }),
+      ),
+    );
+  }
 }
 
 class LinksShell extends StatefulWidget {
