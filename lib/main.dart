@@ -1118,7 +1118,7 @@ class _AboutAppPage extends StatelessWidget {
                     Divider(height: 1, color: seedColor.withOpacity(.12)),
                     _contactRow(context, Icons.send_rounded, 'Telegram', '@obaidkhanghafari', seedColor, muted),
                     Divider(height: 1, color: seedColor.withOpacity(.12)),
-                    _contactRow(context, Icons.phone_rounded, tx('د ټیلیفون شمېره'), '+93779705897', seedColor, muted),
+                    _contactRow(context, FontAwesomeIcons.whatsapp, 'WhatsApp', '+93779705897', seedColor, muted),
                   ]),
                 ),
                 const SizedBox(height: 25),
