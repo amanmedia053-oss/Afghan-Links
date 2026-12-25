@@ -8,10 +8,7 @@ const purple = Color(0xFF6856D9);
 const bg = Color(0xFFF5F6FC);
 
 TextTheme _vazirmatnTextTheme(TextTheme t) => t.copyWith(
-  displayLarge: t.displayLarge?.copyWith(fontFamily: 'Vazirmatn',
-      textTheme: ThemeData(brightness: dark ? Brightness.dark : Brightness.light).textTheme.apply(fontFamily: 'Vazirmatn'),
-      primaryTextTheme: ThemeData(brightness: dark ? Brightness.dark : Brightness.light).primaryTextTheme.apply(fontFamily: 'Vazirmatn'),
-      textTheme: _vazirmatnTextTheme(ThemeData(brightness: dark ? Brightness.dark : Brightness.light).textTheme), package: 'popular_fonts_icons'),
+  displayLarge: t.displayLarge?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
   displayMedium: t.displayMedium?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
   displaySmall: t.displaySmall?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
   headlineLarge: t.headlineLarge?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
@@ -27,7 +24,6 @@ TextTheme _vazirmatnTextTheme(TextTheme t) => t.copyWith(
   labelMedium: t.labelMedium?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
   labelSmall: t.labelSmall?.copyWith(fontFamily: 'Vazirmatn', package: 'popular_fonts_icons'),
 );
-
 
 class AppLink {
   AppLink(this.name, this.desc, this.url, this.category, this.icon, this.color, {this.favorite = false});
@@ -55,7 +51,8 @@ class _AfghanLinksAppState extends State<AfghanLinksApp> {
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: selectedColor, brightness: dark ? Brightness.dark : Brightness.light),
       scaffoldBackgroundColor: dark ? const Color(0xFF111729) : bg,
-      fontFamily: 'Vazirmatn',
+      textTheme: _vazirmatnTextTheme(ThemeData(brightness: dark ? Brightness.dark : Brightness.light).textTheme),
+      primaryTextTheme: _vazirmatnTextTheme(ThemeData(brightness: dark ? Brightness.dark : Brightness.light).primaryTextTheme),
       iconTheme: IconThemeData(color: selectedColor),
       primaryIconTheme: IconThemeData(color: selectedColor),
       floatingActionButtonTheme: FloatingActionButtonThemeData(backgroundColor: selectedColor, foregroundColor: Colors.white),
