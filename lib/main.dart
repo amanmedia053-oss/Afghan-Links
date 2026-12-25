@@ -352,6 +352,8 @@ class _LinksShellState extends State<LinksShell> {
   Widget build(BuildContext context) {
     final pages = [_home(), _categories(), _favorites(), _settings()];
     return Directionality(textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl, child: Scaffold(
+      drawer: _sideDrawer(),
+      drawerScrimColor: Colors.black.withOpacity(.48),
       body: SafeArea(child: AnimatedSwitcher(duration: const Duration(milliseconds: 250), child: pages[page])),
       floatingActionButton: page < 2 ? FloatingActionButton.extended(
         backgroundColor: seedColor, foregroundColor: Colors.white,
@@ -359,6 +361,145 @@ class _LinksShellState extends State<LinksShell> {
       ) : null,
       bottomNavigationBar: _nav(),
     ));
+  }
+
+  Widget _sideDrawer() {
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
+    final cardColor = Theme.of(context).cardColor;
+    final entries = <(String, IconData)>[
+      ('کورپاڼه', Icons.home_rounded),
+      ('کټګورۍ', Icons.grid_view_rounded),
+      ('خوښ شوي', Icons.favorite_rounded),
+      ('تنظيمات', Icons.settings_rounded),
+    ];
+    return Drawer(
+      width: MediaQuery.of(context).size.width * .84,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      child: Container(
+        margin: const EdgeInsetsDirectional.only(end: 9, top: 8, bottom: 8),
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadiusDirectional.only(
+            topEnd: Radius.circular(30), bottomEnd: Radius.circular(30),
+            topStart: Radius.circular(18), bottomStart: Radius.circular(18),
+          ),
+          border: Border.all(color: seedColor.withOpacity(.22)),
+          boxShadow: [BoxShadow(color: Colors.black.withOpacity(.18), blurRadius: 28, offset: const Offset(8, 8))],
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(22, 34, 22, 24),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topRight, end: Alignment.bottomLeft,
+                  colors: [seedColor, Color.lerp(seedColor, Colors.black, .34)!],
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 70, height: 70,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(.17),
+                      borderRadius: BorderRadius.circular(23),
+                      border: Border.all(color: Colors.white.withOpacity(.48), width: 1.3),
+                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(.12), blurRadius: 18, offset: const Offset(0, 8))],
+                    ),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Transform.rotate(angle: -.48, child: const Icon(Icons.link_rounded, color: Colors.white, size: 39)),
+                        const Positioned(top: 9, right: 10, child: Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 15)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 17),
+                  const Text('Afghan Links', style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: .3)),
+                  const SizedBox(height: 5),
+                  Text(_tx('ټول ګټور لینکونه، په یوه ځای کې'),
+                    style: TextStyle(color: Colors.white.withOpacity(.82), fontSize: 11, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 15),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                    decoration: BoxDecoration(color: Colors.white.withOpacity(.15), borderRadius: BorderRadius.circular(30)),
+                    child: const Text('DISCOVER • CONNECT • EXPLORE',
+                      style: TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 15),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 20, end: 20, bottom: 8),
+              child: Align(alignment: AlignmentDirectional.centerStart,
+                child: Text(_tx('اصلي مینو'), style: TextStyle(color: Theme.of(context).hintColor, fontSize: 11, fontWeight: FontWeight.w800))),
+            ),
+            ...List.generate(entries.length, (i) {
+              final active = page == i;
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 3),
+                child: Material(
+                  color: active ? seedColor.withOpacity(.13) : Colors.transparent,
+                  borderRadius: BorderRadius.circular(16),
+                  child: ListTile(
+                    dense: true,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    leading: Container(
+                      width: 39, height: 39,
+                      decoration: BoxDecoration(
+                        color: active ? seedColor : seedColor.withOpacity(.10),
+                        borderRadius: BorderRadius.circular(13),
+                      ),
+                      child: Icon(entries[i].$2, color: active ? Colors.white : seedColor, size: 21),
+                    ),
+                    title: Text(_tx(entries[i].$1), style: TextStyle(fontSize: 13, fontWeight: active ? FontWeight.w900 : FontWeight.w700,
+                      color: active ? seedColor : Theme.of(context).textTheme.bodyLarge?.color)),
+                    trailing: active ? Icon(Icons.chevron_right_rounded, color: seedColor) : null,
+                    onTap: () { Navigator.pop(context); setState(() => page = i); },
+                  ),
+                ),
+              );
+            }),
+            const Spacer(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(17, 8, 17, 18),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: cardColor,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: seedColor.withOpacity(.13)),
+                ),
+                child: Column(
+                  children: [
+                    ListTile(
+                      dense: true,
+                      leading: Icon(widget.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, color: seedColor),
+                      title: Text(_tx('بڼه بدلول'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                      trailing: Switch.adaptive(value: widget.dark, activeColor: seedColor,
+                        onChanged: (v) { widget.onDark(v); setState(() {}); }),
+                    ),
+                    Divider(height: 1, color: seedColor.withOpacity(.10)),
+                    ListTile(
+                      dense: true,
+                      leading: Icon(Icons.palette_outlined, color: seedColor),
+                      title: Text(_tx('د اپ رنګ'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                      trailing: Container(width: 19, height: 19, decoration: BoxDecoration(
+                        color: seedColor, shape: BoxShape.circle, border: Border.all(color: Theme.of(context).dividerColor))),
+                      onTap: () { Navigator.pop(context); setState(() => page = 3); },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _home() => CustomScrollView(key: const ValueKey('home'), slivers: [
@@ -373,15 +514,21 @@ class _LinksShellState extends State<LinksShell> {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       surfaceTintColor: Colors.transparent,
       title: const Text('Afghan Links', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, letterSpacing: .2)),
-      leading: Padding(
-        padding: const EdgeInsetsDirectional.only(start: 16, top: 7, bottom: 7),
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [seedColor, Color.lerp(seedColor, Colors.white, .42)!]),
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [BoxShadow(color: seedColor.withOpacity(.20), blurRadius: 12, offset: const Offset(0, 5))],
+      leading: Builder(
+        builder: (ctx) => Padding(
+          padding: const EdgeInsetsDirectional.only(start: 12, top: 7, bottom: 7),
+          child: Container(
+            decoration: BoxDecoration(
+              color: seedColor.withOpacity(.12),
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: seedColor.withOpacity(.22)),
+            ),
+            child: IconButton(
+              tooltip: _tx('مینو'),
+              onPressed: () => Scaffold.of(ctx).openDrawer(),
+              icon: Icon(Icons.menu_rounded, color: seedColor, size: 26),
+            ),
           ),
-          child: const Icon(Icons.link_rounded, color: Colors.white, size: 25),
         ),
       ),
       actions: [
