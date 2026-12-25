@@ -106,12 +106,12 @@ class _AnimatedLinksSplashState extends State<AnimatedLinksSplash>
   )..repeat();
 
   final List<({IconData icon, double x, double y, double size, double phase, double drift})> marks = [
-    (icon: FontAwesomeIcons.telegram, x: .12, y: .13, size: 34, phase: .2, drift: 15),
-    (icon: FontAwesomeIcons.whatsapp, x: .78, y: .12, size: 31, phase: 1.1, drift: 12),
-    (icon: FontAwesomeIcons.youtube, x: .88, y: .30, size: 36, phase: 2.0, drift: 17),
-    (icon: FontAwesomeIcons.instagram, x: .10, y: .38, size: 32, phase: 2.8, drift: 13),
-    (icon: FontAwesomeIcons.facebookF, x: .82, y: .52, size: 29, phase: 3.5, drift: 16),
-    (icon: FontAwesomeIcons.tiktok, x: .16, y: .66, size: 35, phase: 4.2, drift: 14),
+    (icon: Icons.send_rounded, x: .12, y: .13, size: 34, phase: .2, drift: 15),
+    (icon: Icons.chat_rounded, x: .78, y: .12, size: 31, phase: 1.1, drift: 12),
+    (icon: Icons.play_circle_fill_rounded, x: .88, y: .30, size: 36, phase: 2.0, drift: 17),
+    (icon: Icons.camera_alt_rounded, x: .10, y: .38, size: 32, phase: 2.8, drift: 13),
+    (icon: Icons.facebook_rounded, x: .82, y: .52, size: 29, phase: 3.5, drift: 16),
+    (icon: Icons.music_note_rounded, x: .16, y: .66, size: 35, phase: 4.2, drift: 14),
     (icon: Icons.link_rounded, x: .70, y: .76, size: 33, phase: 5.0, drift: 18),
     (icon: Icons.school_rounded, x: .42, y: .10, size: 25, phase: 5.8, drift: 11),
     (icon: Icons.work_outline_rounded, x: .48, y: .87, size: 27, phase: .8, drift: 14),
@@ -302,22 +302,22 @@ class _LinksShellState extends State<LinksShell> {
   String query = '';
   final search = TextEditingController();
   final cats = const [
-    ('ټیلیګرام لینکونه', FontAwesomeIcons.telegram, Color(0xFF229ED9)),
-    ('واټساپ لینکونه', FontAwesomeIcons.whatsapp, Color(0xFF25D366)),
-    ('فېسبوک لینکونه', FontAwesomeIcons.facebookF, Color(0xFF1877F2)),
-    ('انسټاګرام لینکونه', FontAwesomeIcons.instagram, Color(0xFFE4405F)),
-    ('یوټیوب لینکونه', FontAwesomeIcons.youtube, Color(0xFFFF0033)),
-    ('ټیک ټاک لینکونه', FontAwesomeIcons.tiktok, Color(0xFF252525)),
+    ('ټیلیګرام لینکونه', Icons.send_rounded, Color(0xFF229ED9)),
+    ('واټساپ لینکونه', Icons.chat_rounded, Color(0xFF25D366)),
+    ('فېسبوک لینکونه', Icons.facebook_rounded, Color(0xFF1877F2)),
+    ('انسټاګرام لینکونه', Icons.camera_alt_rounded, Color(0xFFE4405F)),
+    ('یوټیوب لینکونه', Icons.play_circle_fill_rounded, Color(0xFFFF0033)),
+    ('ټیک ټاک لینکونه', Icons.music_note_rounded, Color(0xFF252525)),
     ('نور لینکونه', Icons.apps_rounded, Color(0xFF8B70E8)),
   ];
   final topics = const ['تعليمي', 'ورزشي', 'تفريحي', 'ټکنالوژي', 'خبرونه', 'روغتيا', 'کاروبار', 'ديني', 'هنر او کلتور', 'سفر او ګرځندوی', 'ټولنيزې اړيکې', 'موسيقي', 'لوبې', 'نور'];
   late final items = <AppLink>[
-    AppLink('Telegram', 'د پیغامونو، چینلونو او ګروپونو لپاره.', 'https://telegram.org', 'ټیلیګرام لینکونه', FontAwesomeIcons.telegram, const Color(0xFF229ED9), favorite: true, topic: 'تعليمي'),
-    AppLink('WhatsApp', 'د پیغامونو، غږیزو او ویډیويي اړیکو لپاره.', 'https://www.whatsapp.com', 'واټساپ لینکونه', FontAwesomeIcons.whatsapp, const Color(0xFF25D366), favorite: true, topic: 'ټولنيزې اړيکې'),
-    AppLink('Facebook', 'له ملګرو سره اړیکې، پاڼې او ډلې.', 'https://www.facebook.com', 'فېسبوک لینکونه', FontAwesomeIcons.facebookF, const Color(0xFF1877F2), topic: 'ټولنيزې اړيکې'),
-    AppLink('Instagram', 'انځورونه، کیسې او لنډې ویډیوګانې شریکې کړئ.', 'https://www.instagram.com', 'انسټاګرام لینکونه', FontAwesomeIcons.instagram, const Color(0xFFE4405F), topic: 'هنر او کلتور'),
-    AppLink('YouTube', 'ویډیوګانې وګورئ او خپل چینل جوړ کړئ.', 'https://www.youtube.com', 'یوټیوب لینکونه', FontAwesomeIcons.youtube, const Color(0xFFFF0033), topic: 'تفريحي'),
-    AppLink('TikTok', 'لنډې ویډیوګانې وګورئ او شریکې یې کړئ.', 'https://www.tiktok.com', 'ټیک ټاک لینکونه', FontAwesomeIcons.tiktok, const Color(0xFF252525), topic: 'تفريحي'),
+    AppLink('Telegram', 'د پیغامونو، چینلونو او ګروپونو لپاره.', 'https://telegram.org', 'ټیلیګرام لینکونه', Icons.send_rounded, const Color(0xFF229ED9), favorite: true, topic: 'تعليمي'),
+    AppLink('WhatsApp', 'د پیغامونو، غږیزو او ویډیويي اړیکو لپاره.', 'https://www.whatsapp.com', 'واټساپ لینکونه', Icons.chat_rounded, const Color(0xFF25D366), favorite: true, topic: 'ټولنيزې اړيکې'),
+    AppLink('Facebook', 'له ملګرو سره اړیکې، پاڼې او ډلې.', 'https://www.facebook.com', 'فېسبوک لینکونه', Icons.facebook_rounded, const Color(0xFF1877F2), topic: 'ټولنيزې اړيکې'),
+    AppLink('Instagram', 'انځورونه، کیسې او لنډې ویډیوګانې شریکې کړئ.', 'https://www.instagram.com', 'انسټاګرام لینکونه', Icons.camera_alt_rounded, const Color(0xFFE4405F), topic: 'هنر او کلتور'),
+    AppLink('YouTube', 'ویډیوګانې وګورئ او خپل چینل جوړ کړئ.', 'https://www.youtube.com', 'یوټیوب لینکونه', Icons.play_circle_fill_rounded, const Color(0xFFFF0033), topic: 'تفريحي'),
+    AppLink('TikTok', 'لنډې ویډیوګانې وګورئ او شریکې یې کړئ.', 'https://www.tiktok.com', 'ټیک ټاک لینکونه', Icons.music_note_rounded, const Color(0xFF252525), topic: 'تفريحي'),
     AppLink('Canva', 'د پوسټر، لوګو او ښکلو ډیزاینونو جوړولو وسیله.', 'https://www.canva.com', 'نور لینکونه', Icons.brush_rounded, const Color(0xFF826DE0), favorite: true, topic: 'هنر او کلتور'),
     AppLink('Pexels', 'وړیا عکسونه او ویډیوګانې په لوړ کیفیت.', 'https://www.pexels.com', 'نور لینکونه', Icons.photo_library_rounded, const Color(0xFF20B99D), topic: 'هنر او کلتور'),
     AppLink('Google Fonts', 'د پروژو لپاره ښکلي او وړیا فونټونه.', 'https://fonts.google.com', 'نور لینکونه', Icons.font_download_rounded, const Color(0xFF4E9CEB), favorite: true, topic: 'ټکنالوژي'),
@@ -461,6 +461,25 @@ class _LinksShellState extends State<LinksShell> {
         Row(children: [Text([_tx(item.category), if (item.linkType.isNotEmpty) _tx(item.linkType), _tx(item.topic)].join(' • '), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 9, color: seedColor, fontWeight: FontWeight.w800)), const Spacer(), Icon(Icons.arrow_outward_rounded, size: 16, color: seedColor)]),
       ])));
 
+  Widget _categoryBrandIcon(String label, Color color, double size) {
+    switch (label) {
+      case 'ټیلیګرام لینکونه':
+        return FaIcon(FontAwesomeIcons.telegram, color: color, size: size);
+      case 'واټساپ لینکونه':
+        return FaIcon(FontAwesomeIcons.whatsapp, color: color, size: size);
+      case 'فېسبوک لینکونه':
+        return FaIcon(FontAwesomeIcons.facebookF, color: color, size: size);
+      case 'انسټاګرام لینکونه':
+        return FaIcon(FontAwesomeIcons.instagram, color: color, size: size);
+      case 'یوټیوب لینکونه':
+        return FaIcon(FontAwesomeIcons.youtube, color: color, size: size);
+      case 'ټیک ټاک لینکونه':
+        return FaIcon(FontAwesomeIcons.tiktok, color: color, size: size);
+      default:
+        return Icon(Icons.apps_rounded, color: color, size: size);
+    }
+  }
+
   Widget _categories() => CustomScrollView(key: const ValueKey('cats'), slivers: [
     SliverToBoxAdapter(child: _pageTitle(_tx('کټګورۍ'), _tx('د خپلې خوښې موضوع وټاکئ'))),
     SliverPadding(padding: const EdgeInsets.all(20), sliver: SliverGrid(
@@ -469,7 +488,7 @@ class _LinksShellState extends State<LinksShell> {
         return InkWell(borderRadius: BorderRadius.circular(23), onTap: () => setState(() => category = category == c.$1 ? 'ټول' : c.$1),
           child: Container(decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(23), border: Border.all(color: category == c.$1 ? seedColor : seedColor.withOpacity(.12))),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Container(width: 48, height: 48, decoration: BoxDecoration(color: c.$3.withOpacity(.13), borderRadius: BorderRadius.circular(16)), child: Center(child: FaIcon(c.$2, color: c.$3, size: 25))),
+              Container(width: 48, height: 48, decoration: BoxDecoration(color: c.$3.withOpacity(.13), borderRadius: BorderRadius.circular(16)), child: Center(child: _categoryBrandIcon(c.$1, c.$3, 25))),
               const SizedBox(height: 7), Text(_tx(c.$1), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, height: 1.2, fontWeight: FontWeight.w800)),
               const SizedBox(height: 2), Text(_tx('لینکونه وپلټئ'), textAlign: TextAlign.center, style: TextStyle(fontSize: 9, color: Theme.of(context).hintColor)),
             ])));
