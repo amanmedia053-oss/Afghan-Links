@@ -88,7 +88,7 @@ class _LinksShellState extends State<LinksShell> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [_home(), _categories(), _favorites(), _profile()];
+    final pages = [_home(), _categories(), _favorites()];
     return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
       body: SafeArea(child: AnimatedSwitcher(duration: const Duration(milliseconds: 250), child: pages[page])),
       floatingActionButton: page < 2 ? FloatingActionButton.extended(
@@ -123,7 +123,6 @@ class _LinksShellState extends State<LinksShell> {
     ])),
     IconButton.filledTonal(onPressed: () => widget.onDark(!widget.dark), icon: Icon(widget.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded)),
     const SizedBox(width: 4),
-    const CircleAvatar(backgroundColor: Color(0xFFE9E5FF), child: Icon(Icons.person_rounded, color: purple)),
   ]));
 
   Widget _hero() => Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Container(
@@ -209,18 +208,6 @@ class _LinksShellState extends State<LinksShell> {
     _grid(visible), const SliverToBoxAdapter(child: SizedBox(height: 90)),
   ]);
 
-  Widget _profile() => ListView(padding: const EdgeInsets.all(20), children: [
-    const SizedBox(height: 22),
-    Center(child: Container(width: 96, height: 96, decoration: BoxDecoration(shape: BoxShape.circle, gradient: const LinearGradient(colors: [purple, Color(0xFFB0A5FF)]), boxShadow: [BoxShadow(color: purple.withOpacity(.25), blurRadius: 20)]), child: const Icon(Icons.person_rounded, size: 52, color: Colors.white))),
-    const SizedBox(height: 14), const Center(child: Text('ښه راغلاست!', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900))),
-    Center(child: Text('ستاسو شخصي حساب', style: TextStyle(color: Theme.of(context).hintColor, fontSize: 12))),
-    const SizedBox(height: 28),
-    _setting(Icons.person_outline_rounded, 'شخصي معلومات', 'خپل نوم او انځور تنظیم کړئ', () => _snack('د حساب برخه به د ننوتلو له اتصال وروسته فعاله شي.')),
-    _setting(Icons.dark_mode_outlined, 'تیاره بڼه', 'د اپ رنګونه بدل کړئ', () => widget.onDark(!widget.dark), trailing: Switch(value: widget.dark, onChanged: widget.onDark)),
-    _setting(Icons.language_rounded, 'ژبه', 'پښتو', () => _snack('اوس مهال پښتو ژبه فعاله ده.')),
-    _setting(Icons.info_outline_rounded, 'د اپ په اړه', 'د لینکونو اپ – ستاسو ګټور ملګری', () => _snack('د لینکونو اپ نسخه 1.0')),
-  ]);
-
   Widget _pageTitle(String title, String subtitle) => Padding(padding: const EdgeInsets.fromLTRB(20, 25, 20, 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Text(title, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
     const SizedBox(height: 5), Text(subtitle, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
@@ -231,10 +218,10 @@ class _LinksShellState extends State<LinksShell> {
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)), subtitle: Text(sub, style: const TextStyle(fontSize: 11)), trailing: trailing ?? const Icon(Icons.chevron_left_rounded)));
 
   Widget _nav() {
-    const labels = ['کور', 'کټګورۍ', 'خوښ شوي', 'پروفایل'];
-    const icons = [Icons.home_rounded, Icons.grid_view_rounded, Icons.favorite_rounded, Icons.person_rounded];
+    const labels = ['کور', 'کټګورۍ', 'خوښ شوي'];
+    const icons = [Icons.home_rounded, Icons.grid_view_rounded, Icons.favorite_rounded];
     return Container(decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: const BorderRadius.vertical(top: Radius.circular(25)), boxShadow: [BoxShadow(color: Colors.black.withOpacity(.06), blurRadius: 20, offset: const Offset(0, -5))]),
-      child: SafeArea(top: false, child: Padding(padding: const EdgeInsets.fromLTRB(10, 9, 10, 7), child: Row(children: List.generate(4, (i) {
+      child: SafeArea(top: false, child: Padding(padding: const EdgeInsets.fromLTRB(10, 9, 10, 7), child: Row(children: List.generate(3, (i) {
         final active = page == i;
         return Expanded(child: InkWell(borderRadius: BorderRadius.circular(18), onTap: () => setState(() { page = i; if (i != 1) category = 'ټول'; }),
           child: AnimatedContainer(duration: const Duration(milliseconds: 220), padding: const EdgeInsets.symmetric(vertical: 8), decoration: BoxDecoration(color: active ? purple.withOpacity(.11) : Colors.transparent, borderRadius: BorderRadius.circular(18)),
