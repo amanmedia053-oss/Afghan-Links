@@ -181,7 +181,6 @@ class _AnimatedLinksSplashState extends State<AnimatedLinksSplash>
                 ),
               ),
               ...marks.asMap().entries.map((entry) {
-                final i = entry.key;
                 final mark = entry.value;
                 return AnimatedBuilder(
                   animation: motion,
