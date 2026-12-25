@@ -147,7 +147,7 @@ class _LinksShellState extends State<LinksShell> {
     child: Stack(children: [
       Positioned(left: -8, top: -12, child: Icon(Icons.auto_awesome_rounded, size: 105, color: Colors.white.withOpacity(.14))),
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6), decoration: BoxDecoration(color: Colors.white.withOpacity(.17), borderRadius: BorderRadius.circular(30)), child: const Text(_tx('ستاسو ډیجیټلي نړۍ'), style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700))),
+        Container(padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6), decoration: BoxDecoration(color: Colors.white.withOpacity(.17), borderRadius: BorderRadius.circular(30)), child: Text(_tx('ستاسو ډیجیټلي نړۍ'), style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700))),
         const SizedBox(height: 14),
         const Text('ټول ګټور لینکونه،\nپه یوه ځای کې!', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.5, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
@@ -178,7 +178,7 @@ class _LinksShellState extends State<LinksShell> {
   ));
 
   Widget _grid(List<AppLink> data) {
-    if (data.isEmpty) return const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.all(35), child: Center(child: Text(_tx('تر اوسه لینک نشته')))));
+    if (data.isEmpty) return SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.all(35), child: Center(child: Text(_tx('تر اوسه لینک نشته'))));
     return SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverGrid(
       delegate: SliverChildBuilderDelegate((_, i) => _card(data[i]), childCount: data.length),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: .92),
@@ -367,7 +367,7 @@ class _LinksShellState extends State<LinksShell> {
 
   void _details(AppLink item) {
     showModalBottomSheet(context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-      builder: (ctx) => Directionality(textDirection: TextDirection.rtl, child: Container(padding: const EdgeInsets.fromLTRB(22, 12, 22, 28),
+      builder: (ctx) => Directionality(textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl, child: Container(padding: const EdgeInsets.fromLTRB(22, 12, 22, 28),
         decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: const BorderRadius.vertical(top: Radius.circular(30))),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Center(child: Container(width: 42, height: 4, decoration: BoxDecoration(color: Colors.grey.withOpacity(.35), borderRadius: BorderRadius.circular(10)))),
@@ -389,12 +389,12 @@ class _LinksShellState extends State<LinksShell> {
     final name = TextEditingController(), url = TextEditingController(), desc = TextEditingController();
     String cat = cats.first.$1;
     showModalBottomSheet(context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-      builder: (sheet) => StatefulBuilder(builder: (ctx, update) => Directionality(textDirection: TextDirection.rtl,
+      builder: (sheet) => StatefulBuilder(builder: (ctx, update) => Directionality(textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl,
         child: Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
           child: Container(padding: const EdgeInsets.fromLTRB(20, 14, 20, 25), decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: const BorderRadius.vertical(top: Radius.circular(28))),
             child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
               Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey.withOpacity(.4), borderRadius: BorderRadius.circular(8))),
-              const SizedBox(height: 18), const Text(_tx('نوی لینک زیاتول'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)), const SizedBox(height: 18),
+              const SizedBox(height: 18), Text(_tx('نوی لینک زیاتول'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)), const SizedBox(height: 18),
               TextField(controller: name, decoration: const InputDecoration(labelText: _tx('د لینک نوم'))),
               const SizedBox(height: 10), TextField(controller: url, textDirection: TextDirection.ltr, decoration: const InputDecoration(labelText: _tx('URL یا ویب‌پته'))),
               const SizedBox(height: 10), TextField(controller: desc, maxLines: 2, decoration: const InputDecoration(labelText: _tx('لنډه پېژندنه'))),
