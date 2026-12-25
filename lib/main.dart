@@ -24,29 +24,35 @@ class AfghanLinksApp extends StatefulWidget {
 
 class _AfghanLinksAppState extends State<AfghanLinksApp> {
   bool dark = false;
+  Color selectedColor = purple;
+  String language = 'ps';
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
     title: 'د لینکونو اپ',
     theme: ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: purple, brightness: dark ? Brightness.dark : Brightness.light),
+      colorScheme: ColorScheme.fromSeed(seedColor: selectedColor, brightness: dark ? Brightness.dark : Brightness.light),
       scaffoldBackgroundColor: dark ? const Color(0xFF111729) : bg,
-      textTheme: GoogleFonts.vazirmatnTextTheme(),
+      textTheme: GoogleFonts.vazirmatnTextTheme().apply(fontFamily: 'Vazirmatn'),
       inputDecorationTheme: InputDecorationTheme(
         filled: true, fillColor: dark ? const Color(0xFF202A40) : Colors.white,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
       ),
     ),
-    home: LinksShell(dark: dark, onDark: (v) => setState(() => dark = v)),
+    home: LinksShell(dark: dark, onDark: (v) => setState(() => dark = v), seedColor: selectedColor, onSeedColor: (v) => setState(() => selectedColor = v), language: language, onLanguage: (v) => setState(() => language = v)),
   );
 }
 
 class LinksShell extends StatefulWidget {
-  const LinksShell({super.key, required this.dark, required this.onDark});
+  const LinksShell({super.key, required this.dark, required this.onDark, required this.seedColor, required this.onSeedColor, required this.language, required this.onLanguage});
   final bool dark;
   final ValueChanged<bool> onDark;
+  final Color seedColor;
+  final ValueChanged<Color> onSeedColor;
+  final String language;
+  final ValueChanged<String> onLanguage;
   @override
   State<LinksShell> createState() => _LinksShellState();
 }
@@ -75,6 +81,16 @@ class _LinksShellState extends State<LinksShell> {
     AppLink('Fiverr', 'د ډیجیټلي خدمتونو او فریلانس کارونو بازار.', 'https://www.fiverr.com', 'کار', Icons.work_outline_rounded, const Color(0xFFDB6FB1)),
   ];
 
+  String _tx(String value) {
+    const en = <String, String>{
+      'سلامونه! 👋':'Hello! 👋','د لینکونو اپ':'Links App','ستاسو ډیجیټلي نړۍ':'Your digital world','ټول ګټور لینکونه،\\nپه یوه ځای کې!':'Useful links,\\nall in one place!','د زده کړې، ډیزاین او کار لپاره غوره ویب‌پاڼې ومومئ.':'Discover useful websites for learning, design and work.','لینکونه وپلټئ':'Explore links','کټګورۍ':'Categories','ټولې وګوره':'View all','مشهور لینکونه':'Popular links','ټول لینکونه':'All links','د خپلې خوښې لینک ولټوه...':'Search links...','ویډیو':'Video','ډیزاین':'Design','فونټ':'Fonts','متن':'Text','غږ':'Audio','کار':'Work','ټول':'All','کور':'Home','خوښ شوي':'Favorites','تنظیمات':'Settings','زما خوښې':'My favorites','خپل ساتل شوي لینکونه دلته ومومئ':'Find your saved links here','د خپلې خوښې موضوع وټاکئ':'Choose a category','لینکونه وپلټئ':'Browse links','تر اوسه لینک نشته':'No links yet','لینک زیات کړه':'Add link','نوی لینک زیاتول':'Add a new link','د لینک نوم':'Link title','URL یا ویب‌پته':'URL or website address','لنډه پېژندنه':'Short description','کټګوري':'Category','لینک ثبت کړه':'Save link',_tx('مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.'):'Please enter a title and a valid web address.','لینک خلاص کړه':'Open link','د اپ بڼه او نور انتخابونه تنظیم کړئ':'Customize the app appearance and options','ستاسو اپ، ستاسو خوښه':'Your app, your choice','تنظیمات په خپله خوښه بدل کړئ':'Customize your preferences','بڼه او نمایش':'Appearance','تیاره بڼه':'Dark mode','تیاره بڼه فعاله ده':'Dark mode is on','روښانه بڼه فعاله ده':'Light mode is on','د اپ رنګ':'App color','ارغواني اصلي رنګ':'Purple theme color','عمومي':'General','ژبه':'Language','پښتو':'Pashto','دري':'Dari','انګلیسي':'English','خبرتیاوې':'Notifications','د خبرتیاوو تنظیمات':'Notification settings','د اپ په اړه':'About app','نسخه':'Version','رنګونه وټاکئ':'Choose a color','ژبه وټاکئ':'Choose language','بدلون':'Change','ستاسو د خوښې رنګ':'Your selected color','لینکونه':'Links','ستاسو ګټور لینکونه په یوه ځای کې.':'Your useful links in one place.','اوس مهال د اپ ژبه پښتو ده.':'The app language is currently Pashto.','د رنګونو نور انتخابونه به په راتلونکې نسخه کې اضافه شي.':'More color options will be available in a future version.','خبرتیاوې به د خدمت له نښلولو وروسته فعالې شي.':'Notifications will be enabled after connecting a notification service.',
+    };
+    const fa = <String, String>{
+      'سلامونه! 👋':'سلام! 👋','د لینکونو اپ':'اپلیکیشن لینک‌ها','ستاسو ډیجیټلي نړۍ':'دنیای دیجیتال شما','ټول ګټور لینکونه،\\nپه یوه ځای کې!':'تمام لینک‌های مفید،\\nدر یک‌جا!','د زده کړې، ډیزاین او کار لپاره غوره ویب‌پاڼې ومومئ.':'بهترین وب‌سایت‌ها برای آموزش، طراحی و کار را بیابید.','لینکونه وپلټئ':'جستجوی لینک‌ها','کټګورۍ':'دسته‌بندی‌ها','ټولې وګوره':'مشاهده همه','مشهور لینکونه':'لینک‌های محبوب','ټول لینکونه':'همه لینک‌ها','د خپلې خوښې لینک ولټوه...':'لینک دلخواه خود را جستجو کنید...','ویډیو':'ویدیو','ډیزاین':'طراحی','فونټ':'فونت','متن':'متن','غږ':'صدا','کار':'کار','ټول':'همه','کور':'خانه','خوښ شوي':'علاقه‌مندی‌ها','تنظیمات':'تنظیمات','زما خوښې':'علاقه‌مندی‌های من','خپل ساتل شوي لینکونه دلته ومومئ':'لینک‌های ذخیره‌شده خود را اینجا ببینید','د خپلې خوښې موضوع وټاکئ':'دسته‌بندی دلخواه را انتخاب کنید','لینکونه وپلټئ':'مشاهده لینک‌ها','تر اوسه لینک نشته':'هنوز لینکی وجود ندارد','لینک زیات کړه':'افزودن لینک','نوی لینک زیاتول':'افزودن لینک جدید','د لینک نوم':'نام لینک','URL یا ویب‌پته':'نشانی وب','لنډه پېژندنه':'توضیح کوتاه','کټګوري':'دسته‌بندی','لینک ثبت کړه':'ثبت لینک',_tx('مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.'):'لطفاً نام و نشانی معتبر وارد کنید.','لینک خلاص کړه':'بازکردن لینک','د اپ بڼه او نور انتخابونه تنظیم کړئ':'ظاهر و گزینه‌های برنامه را تنظیم کنید','ستاسو اپ، ستاسو خوښه':'برنامه مطابق سلیقه شما','تنظیمات په خپله خوښه بدل کړئ':'تنظیمات دلخواه خود را تغییر دهید','بڼه او نمایش':'ظاهر و نمایش','تیاره بڼه':'حالت تاریک','تیاره بڼه فعاله ده':'حالت تاریک فعال است','روښانه بڼه فعاله ده':'حالت روشن فعال است','د اپ رنګ':'رنگ برنامه','ارغواني اصلي رنګ':'رنگ اصلی بنفش','عمومي':'عمومی','ژبه':'زبان','پښتو':'پشتو','دري':'دری','انګلیسي':'انگلیسی','خبرتیاوې':'اعلان‌ها','د خبرتیاوو تنظیمات':'تنظیمات اعلان‌ها','د اپ په اړه':'درباره برنامه','رنګونه وټاکئ':'انتخاب رنگ','ژبه وټاکئ':'انتخاب زبان','ستاسو د خوښې رنګ':'رنگ دلخواه شما','ستاسو ګټور لینکونه په یوه ځای کې.':'لینک‌های مفید شما در یک‌جا.','اوس مهال د اپ ژبه پښتو ده.':'زبان فعلی برنامه پشتو است.','د رنګونو نور انتخابونه به په راتلونکې نسخه کې اضافه شي.':'گزینه‌های رنگی بیشتر در نسخه آینده اضافه می‌شود.','خبرتیاوې به د خدمت له نښلولو وروسته فعالې شي.':'اعلان‌ها پس از اتصال سرویس فعال می‌شوند.'
+    };
+    return language == 'en' ? (en[value] ?? value) : language == 'fa' ? (fa[value] ?? value) : value;
+  }
+
   List<AppLink> get visible {
     Iterable<AppLink> list = items;
     if (page == 2) list = list.where((e) => e.favorite);
@@ -89,11 +105,11 @@ class _LinksShellState extends State<LinksShell> {
   @override
   Widget build(BuildContext context) {
     final pages = [_home(), _categories(), _favorites(), _settings()];
-    return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
+    return Directionality(textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl, child: Scaffold(
       body: SafeArea(child: AnimatedSwitcher(duration: const Duration(milliseconds: 250), child: pages[page])),
       floatingActionButton: page < 2 ? FloatingActionButton.extended(
         backgroundColor: purple, foregroundColor: Colors.white,
-        onPressed: _add, icon: const Icon(Icons.add_link_rounded), label: const Text('لینک زیات کړه'),
+        onPressed: _add, icon: const Icon(Icons.add_link_rounded), label: Text(_tx('لینک زیات کړه')),
       ) : null,
       bottomNavigationBar: _nav(),
     ));
@@ -103,13 +119,13 @@ class _LinksShellState extends State<LinksShell> {
     SliverToBoxAdapter(child: _header()),
     SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 5, 20, 16), child: TextField(
       controller: search, onChanged: (v) => setState(() => query = v),
-      decoration: InputDecoration(hintText: 'د خپلې خوښې لینک ولټوه...', prefixIcon: const Icon(Icons.search_rounded, color: purple),
+      decoration: InputDecoration(hintText: _tx('د خپلې خوښې لینک ولټوه...'), prefixIcon: const Icon(Icons.search_rounded, color: purple),
         suffixIcon: IconButton(onPressed: () { search.clear(); setState(() => query = ''); }, icon: const Icon(Icons.close_rounded))),
     ))),
     SliverToBoxAdapter(child: _hero()),
-    SliverToBoxAdapter(child: _heading('کټګورۍ', 'ټولې وګوره', () => setState(() => page = 1))),
+    SliverToBoxAdapter(child: _heading(_tx('کټګورۍ'), _tx('ټولې وګوره'), () => setState(() => page = 1))),
     SliverToBoxAdapter(child: _categoryStrip()),
-    SliverToBoxAdapter(child: _heading('مشهور لینکونه', 'ټول لینکونه', () => setState(() { category = 'ټول'; query = ''; search.clear(); }))),
+    SliverToBoxAdapter(child: _heading(_tx('مشهور لینکونه'), _tx('ټول لینکونه'), () => setState(() { category = 'ټول'; query = ''; search.clear(); }))),
     _grid(visible),
     const SliverToBoxAdapter(child: SizedBox(height: 90)),
   ]);
@@ -118,8 +134,8 @@ class _LinksShellState extends State<LinksShell> {
     Container(width: 49, height: 49, decoration: BoxDecoration(gradient: const LinearGradient(colors: [purple, Color(0xFFA99CF5)]), borderRadius: BorderRadius.circular(17), boxShadow: [BoxShadow(color: purple.withOpacity(.22), blurRadius: 15, offset: const Offset(0, 7))]), child: const Icon(Icons.link_rounded, color: Colors.white, size: 28)),
     const SizedBox(width: 12),
     const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('سلامونه! 👋', style: TextStyle(fontSize: 12, color: Colors.grey)),
-      Text('د لینکونو اپ', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
+      Text(_tx('سلامونه! 👋'), style: TextStyle(fontSize: 12, color: Colors.grey)),
+      Text(_tx('د لینکونو اپ'), style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
     ])),
     IconButton.filledTonal(onPressed: () => widget.onDark(!widget.dark), icon: Icon(widget.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded)),
     const SizedBox(width: 4),
@@ -131,13 +147,13 @@ class _LinksShellState extends State<LinksShell> {
     child: Stack(children: [
       Positioned(left: -8, top: -12, child: Icon(Icons.auto_awesome_rounded, size: 105, color: Colors.white.withOpacity(.14))),
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6), decoration: BoxDecoration(color: Colors.white.withOpacity(.17), borderRadius: BorderRadius.circular(30)), child: const Text('ستاسو ډیجیټلي نړۍ', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700))),
+        Container(padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6), decoration: BoxDecoration(color: Colors.white.withOpacity(.17), borderRadius: BorderRadius.circular(30)), child: const Text(_tx('ستاسو ډیجیټلي نړۍ'), style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700))),
         const SizedBox(height: 14),
         const Text('ټول ګټور لینکونه،\nپه یوه ځای کې!', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.5, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
-        Text('د زده کړې، ډیزاین او کار لپاره غوره ویب‌پاڼې ومومئ.', style: TextStyle(color: Colors.white.withOpacity(.86), fontSize: 12, height: 1.8)),
+        Text(_tx('د زده کړې، ډیزاین او کار لپاره غوره ویب‌پاڼې ومومئ.'), style: TextStyle(color: Colors.white.withOpacity(.86), fontSize: 12, height: 1.8)),
         const SizedBox(height: 16),
-        FilledButton.tonal(onPressed: () => setState(() => page = 1), style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: purple), child: const Text('لینکونه وپلټئ')),
+        FilledButton.tonal(onPressed: () => setState(() => page = 1), style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: purple), child: Text(_tx('لینکونه وپلټئ'))),
       ]),
     ]),
   ));
@@ -156,13 +172,13 @@ class _LinksShellState extends State<LinksShell> {
         child: Container(width: 91, decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(20), border: Border.all(color: c.$3.withOpacity(.14))),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Container(width: 43, height: 43, decoration: BoxDecoration(color: c.$3.withOpacity(.13), borderRadius: BorderRadius.circular(14)), child: Icon(c.$2, color: c.$3, size: 23)),
-            const SizedBox(height: 7), Text(c.$1, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11)),
+            const SizedBox(height: 7), Text(_tx(c.$1), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11)),
           ])));
     },
   ));
 
   Widget _grid(List<AppLink> data) {
-    if (data.isEmpty) return const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.all(35), child: Center(child: Text('تر اوسه لینک نشته'))));
+    if (data.isEmpty) return const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.all(35), child: Center(child: Text(_tx('تر اوسه لینک نشته')))));
     return SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverGrid(
       delegate: SliverChildBuilderDelegate((_, i) => _card(data[i]), childCount: data.length),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: .92),
@@ -185,7 +201,7 @@ class _LinksShellState extends State<LinksShell> {
       ])));
 
   Widget _categories() => CustomScrollView(key: const ValueKey('cats'), slivers: [
-    SliverToBoxAdapter(child: _pageTitle('کټګورۍ', 'د خپلې خوښې موضوع وټاکئ')),
+    SliverToBoxAdapter(child: _pageTitle(_tx('کټګورۍ'), _tx('د خپلې خوښې موضوع وټاکئ'))),
     SliverPadding(padding: const EdgeInsets.all(20), sliver: SliverGrid(
       delegate: SliverChildBuilderDelegate((_, i) {
         final c = cats[i];
@@ -193,18 +209,18 @@ class _LinksShellState extends State<LinksShell> {
           child: Container(decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(23), border: Border.all(color: category == c.$1 ? c.$3 : c.$3.withOpacity(.12))),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Container(width: 62, height: 62, decoration: BoxDecoration(color: c.$3.withOpacity(.13), borderRadius: BorderRadius.circular(20)), child: Icon(c.$2, color: c.$3, size: 31)),
-              const SizedBox(height: 12), Text(c.$1, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
-              Text('لینکونه وپلټئ', style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor)),
+              const SizedBox(height: 12), Text(_tx(c.$1), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+              Text(_tx('لینکونه وپلټئ'), style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor)),
             ])));
       }, childCount: cats.length),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: 13, mainAxisSpacing: 13, childAspectRatio: 1.12),
     )),
-    SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5), child: Text('د ${category == 'ټول' ? 'ټولو' : category} لینکونه', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)))),
+    SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5), child: Text('${_tx('د')} ${_tx(category)} ${_tx('لینکونه')}', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)))),
     _grid(visible), const SliverToBoxAdapter(child: SizedBox(height: 90)),
   ]);
 
   Widget _favorites() => CustomScrollView(key: const ValueKey('fav'), slivers: [
-    SliverToBoxAdapter(child: _pageTitle('زما خوښې', 'خپل ساتل شوي لینکونه دلته ومومئ')),
+    SliverToBoxAdapter(child: _pageTitle(_tx('زما خوښې'), _tx('خپل ساتل شوي لینکونه دلته ومومئ'))),
     _grid(visible), const SliverToBoxAdapter(child: SizedBox(height: 90)),
   ]);
 
@@ -212,7 +228,7 @@ class _LinksShellState extends State<LinksShell> {
     key: const ValueKey('settings'),
     padding: const EdgeInsets.fromLTRB(20, 25, 20, 30),
     children: [
-      _pageTitle('تنظیمات', 'د اپ بڼه او نور انتخابونه تنظیم کړئ'),
+      _pageTitle(_tx('تنظیمات'), _tx('د اپ بڼه او نور انتخابونه تنظیم کړئ')),
       Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
@@ -232,50 +248,50 @@ class _LinksShellState extends State<LinksShell> {
           ),
           const SizedBox(width: 13),
           const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('ستاسو اپ، ستاسو خوښه', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
+            Text(_tx('ستاسو اپ، ستاسو خوښه'), style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
             SizedBox(height: 4),
-            Text('تنظیمات په خپله خوښه بدل کړئ', style: TextStyle(color: Colors.white70, fontSize: 11)),
+            Text(_tx('تنظیمات په خپله خوښه بدل کړئ'), style: TextStyle(color: Colors.white70, fontSize: 11)),
           ])),
         ]),
       ),
       const SizedBox(height: 24),
       const Padding(
         padding: EdgeInsets.only(bottom: 10, right: 4),
-        child: Text('بڼه او نمایش', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+        child: Text(_tx('بڼه او نمایش'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
       ),
       _setting(
         Icons.dark_mode_rounded,
-        'تیاره بڼه',
-        widget.dark ? 'تیاره بڼه فعاله ده' : 'روښانه بڼه فعاله ده',
+        _tx('تیاره بڼه'),
+        _tx(widget.dark ? 'تیاره بڼه فعاله ده' : 'روښانه بڼه فعاله ده'),
         () => widget.onDark(!widget.dark),
         trailing: Switch(value: widget.dark, onChanged: widget.onDark),
       ),
       _setting(
         Icons.palette_outlined,
-        'د اپ رنګ',
-        'ارغواني اصلي رنګ',
-        () => _snack('د رنګونو نور انتخابونه به په راتلونکې نسخه کې اضافه شي.'),
+        _tx('د اپ رنګ'),
+        _tx('ارغواني اصلي رنګ'),
+        () => _chooseColor(),
       ),
       const SizedBox(height: 15),
       const Padding(
         padding: EdgeInsets.only(bottom: 10, right: 4),
-        child: Text('عمومي', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+        child: Text(_tx('عمومي'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
       ),
       _setting(
         Icons.language_rounded,
-        'ژبه',
-        'پښتو',
-        () => _snack('اوس مهال د اپ ژبه پښتو ده.'),
+        _tx('ژبه'),
+        _tx(language == 'ps' ? 'پښتو' : language == 'fa' ? 'دري' : 'انګلیسي'),
+        () => _chooseLanguage(),
       ),
       _setting(
         Icons.notifications_none_rounded,
-        'خبرتیاوې',
-        'د خبرتیاوو تنظیمات',
+        _tx('خبرتیاوې'),
+        _tx('د خبرتیاوو تنظیمات'),
         () => _snack('خبرتیاوې به د خدمت له نښلولو وروسته فعالې شي.'),
       ),
       _setting(
         Icons.info_outline_rounded,
-        'د اپ په اړه',
+        _tx('د اپ په اړه'),
         'د لینکونو اپ • نسخه 1.0',
         () => showAboutDialog(
           context: context,
@@ -285,7 +301,7 @@ class _LinksShellState extends State<LinksShell> {
         ),
       ),
       const SizedBox(height: 12),
-      Center(child: Text('د لینکونو اپ', style: TextStyle(color: Theme.of(context).hintColor, fontSize: 11))),
+      Center(child: Text(_tx('د لینکونو اپ'), style: TextStyle(color: Theme.of(context).hintColor, fontSize: 11))),
     ],
   );
 
@@ -308,9 +324,45 @@ class _LinksShellState extends State<LinksShell> {
           child: AnimatedContainer(duration: const Duration(milliseconds: 220), padding: const EdgeInsets.symmetric(vertical: 8), decoration: BoxDecoration(color: active ? purple.withOpacity(.11) : Colors.transparent, borderRadius: BorderRadius.circular(18)),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Icon(icons[i], color: active ? purple : Theme.of(context).hintColor, size: 22), const SizedBox(height: 3),
-              Text(labels[i], style: TextStyle(fontSize: 10, fontWeight: active ? FontWeight.w900 : FontWeight.w600, color: active ? purple : Theme.of(context).hintColor)),
+              Text(_tx(labels[i]), style: TextStyle(fontSize: 10, fontWeight: active ? FontWeight.w900 : FontWeight.w600, color: active ? purple : Theme.of(context).hintColor)),
             ]))));
       })))));
+  }
+
+  void _chooseColor() {
+    const colors = <Color>[Color(0xFF6856D9), Color(0xFF087F8C), Color(0xFF16845B), Color(0xFFCA6B25), Color(0xFFCC4778), Color(0xFF3478C8), Color(0xFF555B6E), Color(0xFF8A5A9E)];
+    showModalBottomSheet(context: context, backgroundColor: Colors.transparent, builder: (ctx) => Directionality(
+      textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl,
+      child: Container(padding: const EdgeInsets.all(22), decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: const BorderRadius.vertical(top: Radius.circular(28))),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(_tx('رنګونه وټاکئ'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 18),
+          Wrap(spacing: 15, runSpacing: 15, children: colors.map((c) => InkWell(onTap: () { widget.onSeedColor(c); Navigator.pop(ctx); }, borderRadius: BorderRadius.circular(30),
+            child: Container(width: 48, height: 48, decoration: BoxDecoration(color: c, shape: BoxShape.circle, border: Border.all(color: seedColor == c ? Theme.of(context).colorScheme.onSurface : Colors.transparent, width: 3)),
+              child: seedColor == c ? const Icon(Icons.check_rounded, color: Colors.white) : null))).toList()),
+          const SizedBox(height: 12),
+        ]),
+      ),
+    ));
+  }
+
+  void _chooseLanguage() {
+    final choices = <String, String>{'ps':'پښتو','fa':'دري','en':'English'};
+    showModalBottomSheet(context: context, backgroundColor: Colors.transparent, builder: (ctx) => Directionality(
+      textDirection: language == 'en' ? TextDirection.ltr : TextDirection.rtl,
+      child: Container(padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: const BorderRadius.vertical(top: Radius.circular(28))),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Align(alignment: AlignmentDirectional.centerStart, child: Text(_tx('ژبه وټاکئ'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
+          const SizedBox(height: 12),
+          ...choices.entries.map((e) => ListTile(
+            leading: Icon(Icons.translate_rounded, color: seedColor),
+            title: Text(e.value, style: const TextStyle(fontWeight: FontWeight.w800)),
+            trailing: language == e.key ? Icon(Icons.check_circle_rounded, color: seedColor) : null,
+            onTap: () { widget.onLanguage(e.key); Navigator.pop(ctx); },
+          )),
+        ]),
+      ),
+    ));
   }
 
   void _details(AppLink item) {
@@ -342,17 +394,17 @@ class _LinksShellState extends State<LinksShell> {
           child: Container(padding: const EdgeInsets.fromLTRB(20, 14, 20, 25), decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: const BorderRadius.vertical(top: Radius.circular(28))),
             child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
               Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey.withOpacity(.4), borderRadius: BorderRadius.circular(8))),
-              const SizedBox(height: 18), const Text('نوی لینک زیاتول', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)), const SizedBox(height: 18),
-              TextField(controller: name, decoration: const InputDecoration(labelText: 'د لینک نوم')),
-              const SizedBox(height: 10), TextField(controller: url, textDirection: TextDirection.ltr, decoration: const InputDecoration(labelText: 'URL یا ویب‌پته')),
-              const SizedBox(height: 10), TextField(controller: desc, maxLines: 2, decoration: const InputDecoration(labelText: 'لنډه پېژندنه')),
-              const SizedBox(height: 10), DropdownButtonFormField<String>(value: cat, decoration: const InputDecoration(labelText: 'کټګوري'), items: cats.map((c) => DropdownMenuItem(value: c.$1, child: Text(c.$1))).toList(), onChanged: (v) { if (v != null) update(() => cat = v); }),
+              const SizedBox(height: 18), const Text(_tx('نوی لینک زیاتول'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)), const SizedBox(height: 18),
+              TextField(controller: name, decoration: const InputDecoration(labelText: _tx('د لینک نوم'))),
+              const SizedBox(height: 10), TextField(controller: url, textDirection: TextDirection.ltr, decoration: const InputDecoration(labelText: _tx('URL یا ویب‌پته'))),
+              const SizedBox(height: 10), TextField(controller: desc, maxLines: 2, decoration: const InputDecoration(labelText: _tx('لنډه پېژندنه'))),
+              const SizedBox(height: 10), DropdownButtonFormField<String>(value: cat, decoration: const InputDecoration(labelText: _tx('کټګوري')), items: cats.map((c) => DropdownMenuItem(value: c.$1, child: Text(c.$1))).toList(), onChanged: (v) { if (v != null) update(() => cat = v); }),
               const SizedBox(height: 18), SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: () {
                 final parsed = Uri.tryParse(url.text.trim());
-                if (name.text.trim().isEmpty || parsed == null || !parsed.hasScheme || !['http', 'https'].contains(parsed.scheme)) { _snack('مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.'); return; }
+                if (name.text.trim().isEmpty || parsed == null || !parsed.hasScheme || !['http', 'https'].contains(parsed.scheme)) { _snack(_tx('مهرباني وکړئ نوم او سمه ویب‌پته ولیکئ.')); return; }
                 setState(() => items.insert(0, AppLink(name.text.trim(), desc.text.trim(), url.text.trim(), cat, Icons.link_rounded, purple)));
                 Navigator.pop(sheet);
-              }, icon: const Icon(Icons.add_link_rounded), label: const Text('لینک ثبت کړه'))),
+              }, icon: const Icon(Icons.add_link_rounded), label: Text(_tx('لینک ثبت کړه')))),
             ])))))));
   }
 
