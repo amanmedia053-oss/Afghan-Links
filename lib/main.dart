@@ -148,7 +148,6 @@ class _LinksShellState extends State<LinksShell> {
       decoration: InputDecoration(hintText: _tx('د خپلې خوښې لینک ولټوه...'), prefixIcon: Icon(Icons.search_rounded, color: seedColor),
         suffixIcon: IconButton(onPressed: () { search.clear(); setState(() => query = ''); }, icon: const Icon(Icons.close_rounded))),
     ))),
-    SliverToBoxAdapter(child: _hero()),
     SliverToBoxAdapter(child: _heading(_tx('کټګورۍ'), _tx('ټولې وګوره'), () => setState(() => page = 1))),
     SliverToBoxAdapter(child: _categoryStrip()),
     SliverToBoxAdapter(child: _heading(_tx('مشهور لینکونه'), _tx('ټول لینکونه'), () => setState(() { category = 'ټول'; query = ''; search.clear(); }))),
@@ -166,23 +165,6 @@ class _LinksShellState extends State<LinksShell> {
     IconButton.filledTonal(onPressed: () => widget.onDark(!widget.dark), icon: Icon(widget.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded)),
     const SizedBox(width: 4),
   ]));
-
-  Widget _hero() => Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Container(
-    padding: const EdgeInsets.all(22),
-    decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color.lerp(seedColor, Colors.black, .22)!, seedColor, Color.lerp(seedColor, Colors.white, .30)!]), borderRadius: BorderRadius.circular(28), boxShadow: [BoxShadow(color: seedColor.withOpacity(.24), blurRadius: 22, offset: const Offset(0, 11))]),
-    child: Stack(children: [
-      Positioned(left: -8, top: -12, child: Icon(Icons.auto_awesome_rounded, size: 105, color: Colors.white.withOpacity(.14))),
-      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6), decoration: BoxDecoration(color: Colors.white.withOpacity(.17), borderRadius: BorderRadius.circular(30)), child: Text(_tx('ستاسو ډیجیټلي نړۍ'), style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700))),
-        const SizedBox(height: 14),
-        const Text('ټول ګټور لینکونه،\nپه یوه ځای کې!', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.5, fontWeight: FontWeight.w900)),
-        const SizedBox(height: 8),
-        Text(_tx('د زده کړې، ډیزاین او کار لپاره غوره ویب‌پاڼې ومومئ.'), style: TextStyle(color: Colors.white.withOpacity(.86), fontSize: 12, height: 1.8)),
-        const SizedBox(height: 16),
-        FilledButton.tonal(onPressed: () => setState(() => page = 1), style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: seedColor), child: Text(_tx('لینکونه وپلټئ'))),
-      ]),
-    ]),
-  ));
 
   Widget _heading(String title, String action, VoidCallback onTap) => Padding(padding: const EdgeInsets.fromLTRB(20, 24, 20, 12), child: Row(children: [
     Expanded(child: Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900))),
