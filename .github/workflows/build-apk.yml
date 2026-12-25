@@ -33,16 +33,18 @@ jobs:
       - name: Analyze
         run: flutter analyze lib/main.dart --no-fatal-infos
 
-      - name: Build optimized split APKs
-        run: flutter build apk --release --split-per-abi --tree-shake-icons
+      - name: Build ONLY the armeabi-v7a APK
+        run: flutter build apk --release --split-per-abi --target-platform android-arm --tree-shake-icons
 
-      - name: Show APK sizes
-        run: ls -lh build/app/outputs/flutter-apk/
+      - name: Verify only the requested APK is packaged
+        run: |
+          ls -lh build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          test "$(find build/app/outputs/flutter-apk -maxdepth 1 -name '*.apk' | wc -l)" -eq 1
 
-      - name: Upload optimized APKs
+      - name: Upload single installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: da-linkono-app-release-split
-          path: build/app/outputs/flutter-apk/app-*-release.apk
+          name: da-linkono-app-14mb-apk
+          path: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
           if-no-files-found: error
           retention-days: 14
