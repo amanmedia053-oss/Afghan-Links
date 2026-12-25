@@ -260,7 +260,7 @@ class _LinksShellState extends State<LinksShell> {
               Text(_tx('لینکونه وپلټئ'), style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor)),
             ])));
       }, childCount: cats.length),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: 13, mainAxisSpacing: 13, childAspectRatio: 1.12),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10, childAspectRatio: .88),
     )),
     SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5), child: Text('${_tx('د')} ${_tx(category)} ${_tx('لینکونه')}', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)))),
     _grid(visible), const SliverToBoxAdapter(child: SizedBox(height: 90)),
