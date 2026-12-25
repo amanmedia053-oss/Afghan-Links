@@ -58,6 +58,8 @@ class LinksShell extends StatefulWidget {
 }
 
 class _LinksShellState extends State<LinksShell> {
+  String get language => widget.language;
+  Color get seedColor => widget.seedColor;
   int page = 0;
   String category = 'ټول';
   String query = '';
@@ -247,7 +249,7 @@ class _LinksShellState extends State<LinksShell> {
             child: const Icon(Icons.tune_rounded, color: Colors.white, size: 28),
           ),
           const SizedBox(width: 13),
-          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(_tx('ستاسو اپ، ستاسو خوښه'), style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
             SizedBox(height: 4),
             Text(_tx('تنظیمات په خپله خوښه بدل کړئ'), style: TextStyle(color: Colors.white70, fontSize: 11)),
@@ -255,8 +257,8 @@ class _LinksShellState extends State<LinksShell> {
         ]),
       ),
       const SizedBox(height: 24),
-      const Padding(
-        padding: EdgeInsets.only(bottom: 10, right: 4),
+      Padding(
+        padding: const EdgeInsets.only(bottom: 10, right: 4),
         child: Text(_tx('بڼه او نمایش'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
       ),
       _setting(
@@ -273,8 +275,8 @@ class _LinksShellState extends State<LinksShell> {
         () => _chooseColor(),
       ),
       const SizedBox(height: 15),
-      const Padding(
-        padding: EdgeInsets.only(bottom: 10, right: 4),
+      Padding(
+        padding: const EdgeInsets.only(bottom: 10, right: 4),
         child: Text(_tx('عمومي'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
       ),
       _setting(
