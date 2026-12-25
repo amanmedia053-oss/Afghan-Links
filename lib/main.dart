@@ -1109,24 +1109,6 @@ class _AboutAppPage extends StatelessWidget {
                   ]),
                 ),
                 const SizedBox(height: 22),
-                _heading(context, tx('د اپ په اړه'), seedColor),
-                Container(
-                  padding: const EdgeInsets.all(19),
-                  decoration: _card(context, seedColor),
-                  child: Text(tx('Afghan Links د دې لپاره جوړ شوی چې ګټورې ویب‌پاڼې او ټولنیز لینکونه په یوه منظم، اسانه او ښکلي ځای کې راټول کړي. موخه دا ده چې کاروونکي د زده کړې، کار، ډیزاین، معلوماتو او اړیکو لپاره اړین سرچینې ژر ومومي.'), style: TextStyle(color: muted, height: 1.95, fontSize: 13)),
-                ),
-                const SizedBox(height: 22),
-                _heading(context, tx('د اپ ځانګړنې'), seedColor),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  decoration: _card(context, seedColor),
-                  child: Column(children: [
-                    _feature(context, Icons.category_rounded, tx('ګټور لینکونه په کټګوریو او موضوعاتو کې'), seedColor),
-                    _feature(context, Icons.favorite_rounded, tx('د خوښې لینکونو د ساتلو اسانتیا'), seedColor),
-                    _feature(context, Icons.search_rounded, tx('چټک لټون او د لینک شریکول'), seedColor),
-                    _feature(context, Icons.palette_rounded, tx('روښانه او تیاره بڼه او د ژبې انتخاب'), seedColor),
-                  ]),
-                ),
                 const SizedBox(height: 22),
                 _heading(context, tx('له موږ سره اړیکه'), seedColor),
                 Container(
