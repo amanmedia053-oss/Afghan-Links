@@ -302,10 +302,13 @@ class _LinksShellState extends State<LinksShell> {
       Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topRight,
             end: Alignment.bottomLeft,
-            colors: [Color(0xFF5142B8), Color(0xFF9285EF)],
+            colors: [
+              Color.lerp(seedColor, Colors.black, widget.dark ? .10 : .08)!,
+              Color.lerp(seedColor, Colors.white, widget.dark ? .16 : .34)!,
+            ],
           ),
           borderRadius: BorderRadius.circular(25),
           boxShadow: [BoxShadow(color: seedColor.withOpacity(.20), blurRadius: 18, offset: const Offset(0, 8))],
@@ -339,7 +342,7 @@ class _LinksShellState extends State<LinksShell> {
       _setting(
         Icons.palette_outlined,
         _tx('د اپ رنګ'),
-        _tx('ارغواني اصلي رنګ'),
+        _tx('د اپ ټاکل شوی رنګ بدل کړئ'),
         () => _chooseColor(),
       ),
       const SizedBox(height: 15),
